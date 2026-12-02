@@ -56,4 +56,8 @@ End with one question that invites comments.
 After each draft, give me honest feedback: what's weak, what could get more reach. Never post anything yourself.
 ```
 
+## 6. Plan a website with Claude
+
+The full interview prompt I used to plan this website is on the [examples page](/resources/examples).
+
 More templates arrive with each new tip.
