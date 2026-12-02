@@ -9,7 +9,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Sergio Panea helps non-technical people, solo entrepreneurs and companies get real work done with Claude. Free tips, skills and prompts, plus consulting and trainings.' } = Astro.props;
+const { title, description = 'Sergio Panea helps non-technical people, solo entrepreneurs and organizations get real work done with Claude. Free tips, skills, prompts, sessions and talks.' } = Astro.props;
 const fullTitle = title === 'Home' ? 'Sergio Panea · AI for people who don\'t write code' : `${title} · Sergio Panea`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
@@ -62,7 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <a href="https://www.instagram.com/sergiokpanea/" rel="me noopener" target="_blank">instagram</a>
       </nav>
       <nav aria-label="Legal">
-        <a href="/legal-notice">legal notice</a>
+        <a href="/legal-notice">about this site</a>
         <a href="/privacy">privacy</a>
         <a href="/cookies">cookies</a>
       </nav>

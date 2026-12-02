@@ -9,6 +9,7 @@ sergiopanea.com: Sergio Panea's personal site. Goal: a landing page for his Clau
 ## Rules
 
 - **This repo is public.** Never commit secrets, API keys, `.env` files, paid resources or private client data. Secrets go in Cloudflare environment variables.
+- **The site is non-commercial.** Everything is free: no paid services, ads, sponsorships or affiliate links. If Sergio ever starts charging, the legal notice (`src/pages/legal-notice.md`) must get his NIF and address on the same day (Spanish LSSI). Flag it.
 - Only Panea Scheffer may be named as a client example.
 - No analytics, trackers, third-party fonts or cookies without updating `/privacy` and `/cookies` first and asking Sergio.
 - Theme A · Terminal: dark background, JetBrains Mono, accent `#39FF88`. Colors live in `src/styles/global.css`; reuse the CSS variables.
