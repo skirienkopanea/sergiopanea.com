@@ -49,4 +49,4 @@ Same task. Completely different approach. Much better starting point.
 
 I still make the big-picture architecture decisions myself. And as people pointed out in the comments on LinkedIn, in a real codebase the sweet spot is the manager's prompt plus your guardrails: approved libraries, conventions, and "check with me before big design decisions". Those are constraints, and constraints belong in the brief.
 
-[Read the original post and the discussion on LinkedIn →](https://www.linkedin.com/in/sergio-kirienko/)
+[Read the original post and the discussion on LinkedIn →](https://www.linkedin.com/in/sergiopanea/)
