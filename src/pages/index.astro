@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+
+const audiences = ['non-technical people', 'solo entrepreneurs', 'marketers', 'organizations', 'personal organization'];
+const resources = [
+  { href: '/resources/tips', name: 'tips/', text: '"You\'re using Claude wrong." One mistake and how to fix it, every week.' },
+  { href: '/resources/prompts', name: 'prompts/', text: 'Copy-paste prompts and templates, from project briefs to Claude Project instructions.' },
+  { href: '/resources/examples', name: 'examples/', text: 'Real builds with Claude, including this website, built in public.' },
+];
+const services = [
+  { name: 'live consulting', text: 'One-on-one or team sessions to set up Claude for your real work.' },
+  { name: 'AI trainings for companies', text: 'Hands-on workshops for your team, in Alicante or online.' },
+  { name: 'speaking', text: 'Talks for events, associations and conferences.' },
+];
+---
+<Base title="Home">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="prompt">$ whoami</p>
+      <h1>AI for people who<br />don't write code.<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lead">I'm Sergio, a software engineer in Alicante. I help people, solo entrepreneurs and companies get real work done with Claude.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/resources">explore free resources</a>
+        <a class="btn btn-ghost" href="/services">work with me</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="window">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>sergio.png</span></div>
+        <img src="/sergio.webp" alt="Portrait of Sergio Panea" width="360" height="360" />
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Who it's for">
+    <div class="chips">
+      <span class="dim">// for</span>
+      {audiences.map((a) => <span class="chip">{a}</span>)}
+    </div>
+  </section>
+
+  <section>
+    <p class="prompt">$ ls ./resources</p>
+    <div class="grid">
+      {resources.map((r) => (
+        <a class="card" href={r.href}>
+          <h3>{r.name}</h3>
+          <p>{r.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <p class="prompt">$ cat ./services</p>
+    <div class="grid">
+      {services.map((s) => (
+        <div class="card">
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top:20px"><a href="/services">see all services →</a></p>
+  </section>
+
+  <section>
+    <div class="callout">
+      <div>
+        <p style="font-weight:700;font-size:20px;margin-bottom:6px">One practical Claude tip a week.</p>
+        <p class="muted">The newsletter is coming soon. Until then, the weekly tip lands on LinkedIn.</p>
+      </div>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/sergio-kirienko/" target="_blank" rel="noopener">follow on linkedin</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+// Every Markdown file in this folder is a tip. Add a file with
+// frontmatter (title, tip, date, summary) and it shows up here.
+const tips = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+tips.sort((a, b) => (b.frontmatter.tip ?? 0) - (a.frontmatter.tip ?? 0));
+---
+<Base title="Tips" description="You're using Claude wrong. Here's why. One common mistake per tip, and how to fix it.">
+  <div class="page-head">
+    <p class="prompt">$ ls ./resources/tips</p>
+    <h1>You're using Claude wrong.</h1>
+    <p class="lead">Here's why. One common mistake per tip, and how to fix it. New tips arrive on LinkedIn first.</p>
+  </div>
+  <div class="grid">
+    {tips.map((t) => (
+      <a class="card" href={t.url}>
+        <span class="tag">tip #{t.frontmatter.tip}</span>
+        <h3>{t.frontmatter.title}</h3>
+        <p>{t.frontmatter.summary}</p>
+      </a>
+    ))}
+  </div>
+</Base>

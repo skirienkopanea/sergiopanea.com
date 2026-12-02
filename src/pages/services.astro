@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  {
+    id: 'consulting',
+    name: 'Live consulting',
+    who: 'For solo entrepreneurs, freelancers and small teams.',
+    text: 'One-on-one or team sessions where we set up Claude for your real work: your emails, documents, planning and content. You leave with Projects, skills and prompts that keep working after the call.',
+  },
+  {
+    id: 'trainings',
+    name: 'AI trainings for companies',
+    who: 'For organizations, in Alicante or online.',
+    text: 'Hands-on workshops for your team, built around your own tasks instead of generic demos. From first steps with Claude to agents, skills and automations.',
+  },
+  {
+    id: 'speaking',
+    name: 'Speaking',
+    who: 'For events, associations and conferences.',
+    text: 'Practical talks on how people and companies actually get value from AI, with live demos. In English or Spanish.',
+  },
+];
+---
+<Base title="Services" description="Live Claude consulting, AI trainings for companies, and talks, by Sergio Panea in Alicante and online.">
+  <div class="page-head">
+    <p class="prompt">$ cat ./services</p>
+    <h1>Work with me</h1>
+    <p class="lead">I help people and companies get real work done with Claude, in English or Spanish, in Alicante or online.</p>
+  </div>
+
+  <div class="grid">
+    {services.map((s) => (
+      <div class="card" id={s.id}>
+        <h3>{s.name}</h3>
+        <p class="dim" style="margin-bottom:12px">{s.who}</p>
+        <p style="margin-bottom:20px">{s.text}</p>
+        <a class="btn btn-ghost" href={`mailto:sergio@sergiopanea.com?subject=${encodeURIComponent(s.name)}`}>contact me</a>
+      </div>
+    ))}
+  </div>
+
+  <section>
+    <div class="callout">
+      <div>
+        <p style="font-weight:700;font-size:20px;margin-bottom:6px">Not sure what you need?</p>
+        <p class="muted">Send me a short message about what you'd like Claude to do for you. I'll reply with a suggestion.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:sergio@sergiopanea.com">sergio@sergiopanea.com</a>
+    </div>
+  </section>
+</Base>

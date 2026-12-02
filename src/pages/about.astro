@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+
+const facts = [
+  { label: 'engineering', value: 'Computer Science and Engineering, Delft University of Technology' },
+  { label: 'business', value: 'BSc International Business and MSc Business Information Management, Rotterdam School of Management' },
+  { label: 'work', value: 'Senior SAP integration consultant: data integration, cloud integration and workflow automation' },
+  { label: 'languages', value: 'Spanish, English, Dutch, plus some Portuguese, French and German' },
+  { label: 'based in', value: 'Alicante, Spain' },
+];
+---
+<Base title="About" description="Sergio Panea: software engineer with a business background, teaching people and companies to work with Claude.">
+  <section class="hero" style="padding-top:56px">
+    <div class="hero-text">
+      <p class="prompt">$ cat ./about</p>
+      <h1>Hi, I'm Sergio.</h1>
+      <div class="prose">
+        <p>I'm a software engineer with a business degree, and that mix is why I do this. I spend my days connecting enterprise systems, and I use Claude for almost everything around that work.</p>
+        <p>What I noticed: the people who would gain the most from AI are often the ones who don't write code. Entrepreneurs, marketers, teams drowning in email and documents. So I teach them how to work with Claude, in plain language, on their own real tasks.</p>
+        <p>I share what I learn for free, on <a href="https://www.linkedin.com/in/sergio-kirienko/" target="_blank" rel="noopener">LinkedIn</a> and in the <a href="/resources">resources</a> here.</p>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="window">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>sergio.png</span></div>
+        <img src="/sergio.webp" alt="Portrait of Sergio Panea" width="360" height="360" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="prompt">$ cat ./cv --short</p>
+    <dl style="margin:0;display:grid;gap:14px;max-width:820px">
+      {facts.map((f) => (
+        <div style="display:flex;flex-wrap:wrap;gap:4px 20px;border-bottom:1px solid var(--line);padding-bottom:14px">
+          <dt class="dim" style="flex:0 0 140px">{f.label}</dt>
+          <dd style="margin:0;flex:1 1 300px">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="contact">
+    <p class="prompt">$ ./contact</p>
+    <h2>Get in touch</h2>
+    <p class="muted" style="max-width:620px">For consulting, company trainings, talks, or just a question about Claude: email is the fastest way to reach me.</p>
+    <div class="actions" style="margin-top:20px">
+      <a class="btn btn-primary" href="mailto:sergio@sergiopanea.com">sergio@sergiopanea.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/sergio-kirienko/" target="_blank" rel="noopener">message on linkedin</a>
+    </div>
+  </section>
+</Base>

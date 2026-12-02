@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const sections = [
+  { href: '/resources/tips', name: 'tips/', text: 'The "You\'re using Claude wrong" series: one common mistake per post, and how to fix it.' },
+  { href: '/resources/skills', name: 'skills/', text: 'Free Claude skills you can install and reuse for content, planning and email.' },
+  { href: '/resources/prompts', name: 'prompts/', text: 'Prompts and templates: project briefs, Claude Project instructions, interview-me prompts.' },
+  { href: '/resources/examples', name: 'examples/', text: 'Real projects built with Claude, with what worked and what didn\'t.' },
+];
+---
+<Base title="Resources" description="Free Claude resources: tips, skills, prompts and real examples from Sergio Panea.">
+  <div class="page-head">
+    <p class="prompt">$ ls ./resources</p>
+    <h1>Free resources</h1>
+    <p class="lead">Everything I learn about working with Claude ends up here. Free to read, copy and reuse.</p>
+  </div>
+  <div class="grid">
+    {sections.map((s) => (
+      <a class="card" href={s.href}>
+        <h3>{s.name}</h3>
+        <p>{s.text}</p>
+      </a>
+    ))}
+  </div>
+  <p class="dim" style="margin-top:32px">Coming later: free courses and webinar recordings.</p>
+</Base>

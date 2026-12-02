@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found">
+  <div class="page-head">
+    <p class="prompt">$ cd ./this-page</p>
+    <h1>404: no such file or directory<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead">This page doesn't exist, or it moved.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">cd ~</a>
+      <a class="btn btn-ghost" href="/resources">ls ./resources</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+
+// Used by Markdown pages: set `layout: ../../layouts/Prose.astro` in frontmatter.
+const { frontmatter } = Astro.props;
+const { title, description, prompt, kicker } = frontmatter;
+---
+<Base title={title} description={description}>
+  <div class="page-head">
+    {prompt && <p class="prompt">{prompt}</p>}
+    {kicker && <p class="dim" style="margin:0 0 8px">{kicker}</p>}
+    <h1>{title}</h1>
+  </div>
+  <article class="prose">
+    <slot />
+  </article>
+</Base>
