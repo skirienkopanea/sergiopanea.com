@@ -54,3 +54,21 @@ What changed for me because of this interview: my domain, my hosting (from a pai
 - Each assistant logs every change it makes, and the site is backed up to Git once a day, so every change can be traced and undone.
 
 Lesson: give each AI assistant a clear role, clear permissions and a paper trail, the same way you would onboard a new colleague.
+
+### From one Project to a team of agents
+
+At first, everything ran in one Claude Project: fetching market data, writing posts, tweaking the CSS and pasting calculators into posts. So I split it into a team:
+
+- **Main project:** writes the content, gets the managing director's approval, then delegates.
+- **Data agent:** keeps every town's market data and tax rates up to date, from one source of truth.
+- **Features agent:** builds reusable tools, like buying-costs and mortgage calculators.
+- **Design agent:** owns the website's look: one palette, one set of styles.
+
+What changed:
+
+- Figures used to be typed into each post by hand. Now she approves one report and every page updates.
+- The repetitive work runs on Sonnet, a cheaper model. Measured before and after: about 75% fewer tokens.
+- Every agent stays in its lane. A new palette is changed once, and a calculator is built once and reused in every post, in all 8 languages.
+- The agents are read-only by default. They only change the site after the main project gets a yes.
+
+Lesson: a Project is where you think and decide; an agent is a worker you hand one job to. More in [Tip #3](/resources/tips/your-marketing-agent-isnt-an-agent), and example agent prompts on the [prompts page](/resources/prompts#7-a-team-of-agents).
