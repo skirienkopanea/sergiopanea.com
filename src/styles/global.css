@@ -144,3 +144,8 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
   section { padding-top: 44px; }
   .callout { padding: 22px; }
 }
+
+/* tables in prose (cheat sheet): scroll sideways on small screens */
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--muted); }
+.prose th { color: var(--text); background: var(--panel); }
