@@ -26,7 +26,7 @@ They combine: an agent can hand jobs to subagents, and all of them can use the s
 
 ## Real examples
 
-- **Skill:** the steps and style rules for my LinkedIn posts, so any chat can draft one.
+- **Skill:** the steps and style rules for my LinkedIn posts, so any chat can draft one. [Copy it here](/resources/skills#linkedin-post-drafts).
 - **Project:** my LinkedIn content Project, where I pick the angle and approve every post.
 - **Agent:** my morning brief. Every day at 07:18 it reads my email, calendar and to-do lists and sends me a summary. [Copy it here](/resources/morning-brief).
 - **Subagent:** the data worker for [Panea Scheffer](https://paneascheffer.com/en/). It reads market statistics on a cheaper model and reports changes for approval, read-only. See [Tip #3](/resources/tips/your-marketing-agent-isnt-an-agent).
