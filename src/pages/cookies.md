@@ -10,6 +10,8 @@ description: Cookie policy for sergiopanea.com.
 - Fonts are served from this site itself.
 - Links to LinkedIn, YouTube, GitHub and Instagram take you to those sites, which have their own cookie policies.
 
-If that ever changes, for example with a newsletter sign-up, this page will list every cookie and ask for your consent first.
+- The newsletter form sends your email address to Buttondown and opens its confirmation page, which has its own cookie policy. The form itself sets no cookies on this site.
+
+If this site ever sets cookies, this page will list every one and ask for your consent first.
 
 Last updated: December 2026.
