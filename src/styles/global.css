@@ -149,3 +149,12 @@ a.card:hover { border-color: var(--accent); color: var(--text); }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--muted); }
 .prose th { color: var(--text); background: var(--panel); }
+
+/* newsletter signup (every page, above the footer) */
+.subscribe { margin: 64px 0 24px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-width: 720px; }
+.subscribe h2 { margin: 4px 0 8px; }
+.subscribe form { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.subscribe input[type="email"] { flex: 1 1 220px; min-width: 0; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 6px; }
+.subscribe button { padding: 10px 16px; font: inherit; color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+.subscribe .small { font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

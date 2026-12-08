@@ -1,0 +1,17 @@
+---
+// Newsletter signup. Posts straight to Buttondown (no JavaScript, no cookies on this site).
+// Change BUTTONDOWN_USERNAME if the Buttondown account uses a different username.
+const BUTTONDOWN_USERNAME = 'sergiopanea';
+---
+<section class="subscribe" aria-labelledby="subscribe-title">
+  <p class="prompt">$ subscribe --weekly</p>
+  <h2 id="subscribe-title">Sergio's Claude Notes</h2>
+  <p class="dim">Free tips and an AI news report, once a week, every Saturday. No spam, unsubscribe anytime.</p>
+  <form action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`} method="post" target="_blank">
+    <label for="bd-email" class="sr-only">Email</label>
+    <input type="email" name="email" id="bd-email" placeholder="you@example.com" required autocomplete="email" />
+    <input type="hidden" name="embed" value="1" />
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="dim small">Your email is stored by Buttondown, the newsletter tool I use. See the <a href="/privacy">privacy policy</a>.</p>
+</section>
