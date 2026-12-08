@@ -1,5 +1,4 @@
 ---
-import Subscribe from '../components/Subscribe.astro';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
@@ -54,7 +53,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
 
-    <Subscribe />
     <footer class="site-footer">
       <span>© {new Date().getFullYear()} Sergio Panea · Alicante, Spain</span>
       <nav aria-label="Social">

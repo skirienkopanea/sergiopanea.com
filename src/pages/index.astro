@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
 
 const audiences = ['non-technical people', 'solo entrepreneurs', 'marketers', 'organizations', 'personal organization'];
 const resources = [
@@ -64,13 +65,5 @@ const services = [
     <p style="margin-top:20px"><a href="/services">all free sessions →</a></p>
   </section>
 
-  <section>
-    <div class="callout">
-      <div>
-        <p style="font-weight:700;font-size:20px;margin-bottom:6px">One practical Claude tip a week.</p>
-        <p class="muted">The newsletter is coming soon. Until then, the weekly tip lands on LinkedIn.</p>
-      </div>
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/sergiopanea/" target="_blank" rel="noopener">follow on linkedin</a>
-    </div>
-  </section>
+  <Subscribe />
 </Base>
