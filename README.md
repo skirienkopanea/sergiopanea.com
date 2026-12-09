@@ -66,6 +66,31 @@ For a tip, `/post` can send the tip page with the draft (`sitePage: { slug, mark
 
 Test the text conversion: `npm test`.
 
+## Newsletter approval (Sergio's Claude Notes)
+
+Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the Saturday it goes out), which is also its page in the archive at `/newsletter`.
+
+1. Every Friday evening the newsletter drafting agent writes the issue, pushes it on a `claude/newsletter-<YYYY-MM-DD>` branch, opens a PR and emails Sergio a preview with an APPROVE button that opens the PR. The agent has no Buttondown key and can't send anything.
+2. **Merging the PR is the approval.** The **Schedule newsletter** action (`.github/workflows/schedule-newsletter.yml`) then schedules the issue in Buttondown for Saturday 09:00 Madrid, or sends it right away if that time has passed. It checks Buttondown first, so a re-run never sends twice. Not merging means nothing is sent.
+3. To stop a scheduled issue, open it in Buttondown and unschedule it.
+
+The action needs one repository secret, `BUTTONDOWN_API_KEY` (Buttondown > Settings > API), under GitHub > Settings > Secrets and variables > Actions. To re-run by hand: Actions > Schedule newsletter > Run workflow, with the issue file path. Try it without sending: `node scripts/schedule-newsletter.mjs src/pages/newsletter/<date>.md --dry-run`.
+
+Issue frontmatter:
+
+```yaml
+layout: ../../layouts/Prose.astro
+title: "The email subject line"
+issue: 1
+date: 2026-12-12
+prompt: $ cat notes-2026-12-12.md
+kicker: "Sergio's Claude Notes #1 · Saturday 12 December 2026"
+summary: One line for the archive card.
+description: One line for search engines.
+```
+
+Use site links like `/resources/cheat-sheet`; the action makes them absolute for the email.
+
 ## License
 
 Code and design: [MIT](LICENSE). Feel free to reuse them.
