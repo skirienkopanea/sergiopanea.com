@@ -3,10 +3,10 @@ layout: ../../layouts/Prose.astro
 title: My agents
 prompt: $ ls ./resources/agents
 kicker: "Free guide"
-description: The four Claude agents that run my mornings and my LinkedIn, what each one may touch, and the safety rules that keep them from doing damage.
+description: The five Claude agents that run my mornings, my LinkedIn and my newsletter, what each one may touch, and the safety rules that keep them from doing damage.
 ---
 
-I run four agents. None of them can publish anything, and none of them can email anyone but me.
+I run five agents. None of them can publish anything, and none of them can email anyone but me.
 
 An **agent** is a worker that reaches a goal on its own, with tools. Mine are started by a clock: each one is a **scheduled task** in the Claude app, so it runs in the cloud while my laptop is off. If the words are new to you, the [cheat sheet](/resources/cheat-sheet) explains skills, Projects, agents and subagents in one table.
 
@@ -18,6 +18,7 @@ An **agent** is a worker that reaches a goal on its own, with tools. Mine are st
 | 06:47 daily | LinkedIn drafting agent | Drafts tomorrow's post | My content calendar only |
 | 07:18 daily | Morning brief | Plans my day in one email | Email, calendar, to-dos, news; sends one email to me |
 | 17:00 weekdays | Personal email secretary | Sorts my inbox into buckets | My personal inbox; sends one email to me |
+| 19:07 Fridays | Newsletter drafting agent | Drafts Saturday's newsletter | My content calendar, the web for news; sends one email to me |
 
 Then there's me. I decide what gets published, with the [/draft and /post skills](/resources/skills) in my LinkedIn Project.
 
@@ -45,6 +46,18 @@ Half an hour after the planner, it drafts the post for tomorrow:
 When I'm happy with the draft, I run `/post`, and the post only goes live when I tap a button on my phone.
 
 **Why it's safe:** it has no LinkedIn access at all: the LinkedIn connection lives on my website's server, not in Claude. Its rules allow only the content calendar, no email and no web, and the only cells it may write are the draft and the status of the row it's drafting.
+
+## Newsletter drafting agent
+
+Every Friday evening it drafts the next issue of [Sergio's Claude Notes](/#subscribe-title), my free weekly newsletter:
+
+- **This week's tips.** It takes the posts I actually published this week from my content calendar and turns each one into a short tip: the mistake, the fix, a before and after prompt.
+- **AI news.** It searches the week's news from Anthropic and the other big AI labs and picks 5 to 8 items that matter to solo entrepreneurs, marketers and small teams, each with a link and one line on why it matters.
+- **One email to me.** The draft arrives in my inbox, ready to read, with a copy I can paste into my newsletter tool. Posts I forgot to mark as published are listed at the end, so I can add them.
+
+The newsletter goes out on Saturday at 09:00, but only after I approve it.
+
+**Why it's safe:** it has no access to my newsletter tool or LinkedIn, so it can't publish or schedule anything. It reads the web, so it treats pages as data and flags any page that gives instructions to an AI. It does its research first and only then touches email, its one email goes to my own address, and it never opens links found in emails.
 
 ## Morning brief
 
