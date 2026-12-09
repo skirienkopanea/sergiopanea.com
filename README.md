@@ -34,6 +34,33 @@ npm run build    # outputs to dist/
 - Build command: `npm run build`
 - Output directory: `dist`
 
+## LinkedIn publishing (/linkedin/*)
+
+The only server code on the site: [Pages Functions](https://developers.cloudflare.com/pages/functions/) in `functions/linkedin/`, with helpers in `lib/`. They let Sergio publish his LinkedIn drafts from the Claude app on his phone.
+
+How it works:
+
+1. The `/post` Claude skill sends a draft to `POST /linkedin/queue` with the queue key. The endpoint converts it to LinkedIn text and stores it as a pending post (24 hours). The key cannot publish.
+2. Sergio opens `/linkedin/confirm/<id>`, checks the text and taps **Post now**. Only this publishes, through LinkedIn's Posts API.
+3. The skill reads `/linkedin/status/<id>` and updates the content calendar.
+
+`/linkedin/connect`, `/linkedin/callback` and `/linkedin/confirm/*` are protected by Cloudflare Access, and the code also checks the Access token and owner email, so they fail closed. The LinkedIn token (valid 60 days) is stored encrypted in KV. Secrets live only in Cloudflare and Claude environment settings.
+
+Settings the functions need (Cloudflare Pages > Settings):
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `LINKEDIN_KV` | KV binding | a KV namespace, e.g. `linkedin` |
+| `LINKEDIN_CLIENT_ID` | Variable | from the LinkedIn developer app |
+| `LINKEDIN_CLIENT_SECRET` | Secret | from the LinkedIn developer app |
+| `TOKEN_ENCRYPTION_KEY` | Secret | `openssl rand -base64 32` |
+| `QUEUE_KEY` | Secret | `openssl rand -hex 32`, the same value in Claude's environment |
+| `ACCESS_TEAM_DOMAIN` | Variable | e.g. `yourteam.cloudflareaccess.com` |
+| `ACCESS_AUD` | Variable | the Access application's audience (AUD) tag |
+| `OWNER_EMAIL` | Variable | the one email allowed in |
+
+Test the text conversion: `npm test`.
+
 ## License
 
 Code and design: [MIT](LICENSE). Feel free to reuse them.
