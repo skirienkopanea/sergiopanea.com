@@ -12,6 +12,8 @@ description: Cookie policy for sergiopanea.com.
 
 - The newsletter form sends your email address to Buttondown and opens its confirmation page, which has its own cookie policy. The form itself sets no cookies on this site.
 
-If this site ever sets cookies, this page will list every one and ask for your consent first.
+- The only exception is a private admin area under /linkedin that only I use. There, Cloudflare Access sets a login cookie (CF_Authorization) after I sign in. Visitors never reach it and never get this cookie.
+
+If this site ever sets cookies for visitors, this page will list every one and ask for your consent first.
 
 Last updated: December 2026.
