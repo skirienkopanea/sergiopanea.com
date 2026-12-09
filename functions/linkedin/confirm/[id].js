@@ -3,8 +3,8 @@
 // Private: Cloudflare Access + owner check.
 import { escapeLittleText } from '../../../lib/linkedin-format.js';
 import {
-  checkOwner, forbidden, page, escapeHtml, getPost, putPost, loadAccessToken, tokenInfo, postUrl,
-  SITE, LINKEDIN_VERSION,
+  checkOwner, forbidden, isSameOrigin, page, escapeHtml, getPost, putPost, loadAccessToken, tokenInfo, postUrl,
+  LINKEDIN_VERSION,
 } from '../../../lib/linkedin-server.js';
 import { openTipPr } from '../../../lib/site-tip.js';
 
@@ -50,7 +50,7 @@ export async function onRequestGet({ request, env, params }) {
 
 export async function onRequestPost({ request, env, params }) {
   if (!(await checkOwner(request, env))) return forbidden();
-  if (request.headers.get('origin') !== SITE) return forbidden();
+  if (!isSameOrigin(request)) return forbidden();
 
   const post = await getPost(env, params.id);
   if (!post) return notFound();
