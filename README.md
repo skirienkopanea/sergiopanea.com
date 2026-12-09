@@ -58,6 +58,11 @@ Settings the functions need (Cloudflare Pages > Settings):
 | `ACCESS_TEAM_DOMAIN` | Variable | e.g. `yourteam.cloudflareaccess.com` |
 | `ACCESS_AUD` | Variable | the Access application's audience (AUD) tag |
 | `OWNER_EMAIL` | Variable | the one email allowed in |
+| `GITHUB_TOKEN` | Secret | optional: fine-grained GitHub token for this repo only, Contents and Pull requests read/write. Lets a tip's Post tap publish its tip page. |
+
+### Tip pages on the Post tap
+
+For a tip, `/post` can send the tip page with the draft (`sitePage: { slug, markdown }`). After LinkedIn accepts the post, the confirm page opens a PR on a `tip/<slug>-…` branch that adds `src/pages/resources/tips/<slug>.md`, with `{{LINKEDIN_URL}}` replaced by the post's link. The **Publish tip** action (`.github/workflows/publish-tip.yml`) merges it only if the PR changes that one tip file and `npm run build` passes; otherwise the PR stays open for Sergio. Sergio decided that his Post tap counts as his OK to merge, for tip pages only.
 
 Test the text conversion: `npm test`.
 
