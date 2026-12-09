@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Course sign-up. Posts straight to Buttondown with a "course" tag (no JavaScript, no cookies on this site).
+// Sign-ups also get the weekly newsletter; the tag lets Sergio email course people separately.
+const BUTTONDOWN_USERNAME = 'sergiopanea';
+const COURSE_TAG = 'course-2027-01';
+
+const modules = [
+  {
+    name: 'Talk to Claude like a manager',
+    learn: 'Say what you want, not how. Give it your real material. Let it interview you before a big task.',
+    example: 'Turn a messy brief into a clear Instagram content plan.',
+  },
+  {
+    name: 'Projects: where you think and decide',
+    learn: 'Save your rules, voice and files once, so you never explain yourself twice. One thread per piece of work.',
+    example: 'An Instagram Project with your brand voice and best posts.',
+  },
+  {
+    name: 'Skills: know-how you repeat',
+    learn: 'Write a workflow down once and call it by name. How to install skills, and how to spot a dangerous one.',
+    example: '/draft writes your next Instagram post from your content calendar. /post prepares it, and only your tap publishes.',
+  },
+  {
+    name: 'Agents and scheduled tasks',
+    learn: 'Workers that run on a clock in the cloud, with your laptop off. When you need one, and when a Project is enough.',
+    example: 'A content planner that keeps your Instagram calendar on track, and a drafting agent that writes tomorrow\'s post.',
+  },
+  {
+    name: 'Your morning and your inbox',
+    learn: 'Connect email and calendar, then let an agent prepare your day and sort your mail.',
+    example: 'A morning brief with your plan for the day, and an email secretary that flags hot leads.',
+  },
+  {
+    name: 'Keep your agents safe',
+    learn: 'Prompt injection in plain words. Readers can\'t send, fixed recipients, never follow links from emails, you approve anything with consequences.',
+    example: 'Why none of the agents above can publish or email anyone but you.',
+  },
+];
+---
+<Base title="Free Claude course" description="A free, hands-on Claude course in Alicante for non-technical people and solo entrepreneurs. Starts Friday 8 January 2027.">
+  <div class="page-head">
+    <p class="prompt">$ ./course --start 2027-01-08</p>
+    <p class="dim" style="margin:0 0 8px">Free course · Alicante</p>
+    <h1>Free Claude course</h1>
+    <p class="lead">Learn to get real work done with Claude: Projects, skills, agents and keeping them safe. For people who don't write code. Starts Friday 8 January 2027.</p>
+  </div>
+
+  <section class="subscribe" aria-labelledby="signup-title" style="margin-top:0">
+    <p class="prompt">$ signup --course</p>
+    <h2 id="signup-title">Save your spot</h2>
+    <p class="dim">Free. Leave your email and I'll send you the time, the place and what to bring. Spots are limited.</p>
+    <form action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`} method="post" target="_blank">
+      <label for="course-email" class="sr-only">Email</label>
+      <input type="email" name="email" id="course-email" placeholder="you@example.com" required autocomplete="email" />
+      <input type="hidden" name="tag" value={COURSE_TAG} />
+      <input type="hidden" name="embed" value="1" />
+      <button type="submit">Sign me up</button>
+    </form>
+    <p class="dim small">You'll get a confirmation email first. Signing up also subscribes you to Sergio's Claude Notes, my free weekly newsletter; unsubscribe anytime. Your email is stored by Buttondown. See the <a href="/privacy">privacy policy</a>.</p>
+  </section>
+
+  <section>
+    <p class="prompt">$ cat ./course/contents</p>
+    <h2>What you'll learn</h2>
+    <p class="muted" style="max-width:720px">Every module comes with a real example. The examples are versions of the agents and skills I use every day for LinkedIn, shown for Instagram. We look at how they work; you don't need to build them in class.</p>
+    <div class="prose">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Module</th><th>What you'll learn</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          {modules.map((m, i) => (
+            <tr><td>{i + 1}</td><td><strong>{m.name}</strong></td><td>{m.learn}</td><td>{m.example}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="max-width:720px">Want a head start? Read the <a href="/resources/cheat-sheet">cheat sheet</a> and see <a href="/resources/agents">my agents</a> and <a href="/resources/skills">skills</a>.</p>
+  </section>
+
+  <section>
+    <div class="callout">
+      <div>
+        <p style="font-weight:700;font-size:20px;margin-bottom:6px">Who it's for</p>
+        <p class="muted">Non-technical people, solo entrepreneurs, marketers and small teams who already use Claude a bit and want it to save them real time. No coding needed.</p>
+      </div>
+      <a class="btn btn-ghost" href="mailto:sergio@sergiopanea.com?subject=Free%20Claude%20course">ask a question</a>
+    </div>
+  </section>
+</Base>
