@@ -12,7 +12,7 @@ Sergio Kirienko Panea, Alicante, Spain. Email: [sergio@sergiopanea.com](mailto:s
 
 ## What data is processed
 
-- **Emails you send me.** Your name, email address and whatever you write. I use them only to reply and, if you join a free session, workshop or talk, to organize it. Legal basis: your request (GDPR art. 6.1.b) and my legitimate interest in replying (art. 6.1.f).
+- **Emails you send me.** Your name, email address and whatever you write. I use them only to reply and, if you join a free course, session, workshop or talk, to organize it and send you its materials. Legal basis: your request (GDPR art. 6.1.b) and my legitimate interest in replying (art. 6.1.f).
 - **Newsletter (Sergio's Claude Notes).** If you subscribe, your email address is stored by [Buttondown](https://buttondown.com), the newsletter service I use, and used only to send you the weekly newsletter. You confirm your subscription by email, and every newsletter has an unsubscribe link. Buttondown may process data outside the EU under its own safeguards; see its privacy policy on [buttondown.com](https://buttondown.com). Legal basis: your consent (GDPR art. 6.1.a), which you can withdraw at any time by unsubscribing.
 - **Technical data when you visit.** The site is hosted on Cloudflare Pages. To deliver pages and protect the site, Cloudflare processes technical data such as your IP address. I don't use this data to identify you. Cloudflare's privacy policy: [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/).
 
