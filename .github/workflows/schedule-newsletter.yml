@@ -1,0 +1,64 @@
+# Schedules a newsletter issue in Buttondown when Sergio merges its pull request.
+# Approved by Sergio on 9 Dec 2026: merging the Friday PR is his approval to send.
+# Runs only for merged PRs from claude/newsletter-* branches in this repo that add exactly one
+# file src/pages/newsletter/<YYYY-MM-DD>.md. Schedules it for that Saturday 09:00 Madrid,
+# or sends it right away if that time has passed. Never sends twice (checks Buttondown first).
+# Needs the repository secret BUTTONDOWN_API_KEY (Buttondown > Settings > API).
+name: Schedule newsletter
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue file to schedule, e.g. src/pages/newsletter/2026-12-12.md'
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: schedule-newsletter
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+       startsWith(github.event.pull_request.head.ref, 'claude/newsletter-') &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Find the issue file
+        id: issue
+        env:
+          INPUT_ISSUE: ${{ github.event.inputs.issue }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            files="$INPUT_ISSUE"
+          else
+            files=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER/files?per_page=100" --jq '.[] | select(.status != "removed") | .filename')
+          fi
+          echo "$files"
+          file=$(node -e 'import("./lib/newsletter.js").then(m => console.log(m.pickIssueFile(process.argv[1].split("\n").filter(Boolean))))' "$files")
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: Schedule in Buttondown
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          ISSUE_FILE: ${{ steps.issue.outputs.file }}
+        run: node scripts/schedule-newsletter.mjs "$ISSUE_FILE"

@@ -13,4 +13,6 @@ Two things to start with while you wait for the first one:
 - **[Copy my morning brief](/resources/morning-brief).** Let Claude prepare your day before you open your laptop. Ten minutes to set up.
 - **[The cheat sheet](/resources/cheat-sheet).** The prompts and habits I use most, on one page.
 
+Past issues are in the [archive](/newsletter).
+
 Got a question or a topic you want covered? Reply to any newsletter. I read every message.

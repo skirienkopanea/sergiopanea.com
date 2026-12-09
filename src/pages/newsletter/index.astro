@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Every issue is a Markdown file in this folder named <YYYY-MM-DD>.md (the Saturday it went out),
+// with frontmatter title, issue, date, summary. The Friday newsletter agent adds one per week
+// in a pull request; merging it schedules the email in Buttondown (see README).
+const issues = (Object.values(import.meta.glob('./*.md', { eager: true })) as any[])
+  .filter((p) => p.frontmatter.issue);
+// The date may arrive as "2026-12-12", a Date, or "2026-12-12T00:00:00.000Z": keep the day only.
+const day = (d: any) => new Date(`${(d instanceof Date ? d.toISOString() : String(d)).slice(0, 10)}T00:00:00Z`);
+issues.sort((a, b) => day(b.frontmatter.date).getTime() - day(a.frontmatter.date).getTime());
+const fmt = (d: any) => day(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Sergio's Claude Notes" description="Past issues of Sergio's Claude Notes: the week's Claude tips and a short AI news report, every Saturday.">
+  <div class="page-head">
+    <p class="prompt">$ ls ./newsletter</p>
+    <h1>Sergio's Claude Notes</h1>
+    <p class="lead">Every Saturday at 09:00: the week's Claude tips in one place, plus a short report on what happened in AI. Free. <a href="/">Subscribe on the home page</a>.</p>
+  </div>
+  {issues.length === 0 ? (
+    <p class="dim">No issues yet. The first one is on its way.</p>
+  ) : (
+    <div class="grid">
+      {issues.map((i) => (
+        <a class="card" href={i.url}>
+          <span class="tag">#{i.frontmatter.issue} · {fmt(i.frontmatter.date)}</span>
+          <h3>{i.frontmatter.title}</h3>
+          <p>{i.frontmatter.summary}</p>
+        </a>
+      ))}
+    </div>
+  )}
+</Base>
