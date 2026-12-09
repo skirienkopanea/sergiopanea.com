@@ -14,6 +14,7 @@ export async function onRequestGet({ request, env, params }) {
     date: post.date,
     postUrl: post.postUrl || null,
     error: post.error || null,
+    site: post.site || null, // { status: pr_opened | skipped | failed, prUrl?, error? }
     token: tokenSummary,
   });
 }

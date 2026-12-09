@@ -6,13 +6,23 @@ import {
   checkOwner, forbidden, page, escapeHtml, getPost, putPost, loadAccessToken, tokenInfo, postUrl,
   SITE, LINKEDIN_VERSION,
 } from '../../../lib/linkedin-server.js';
+import { openTipPr } from '../../../lib/site-tip.js';
 
 function notFound() {
   return page('Not found', '<h1>Not found</h1><p>This post expired or never existed. Run /post again in Claude.</p>', 404);
 }
 
+function siteLine(post) {
+  const site = post.site;
+  if (!site) return '';
+  if (site.status === 'pr_opened') {
+    return `<p>Tip page: <a href="${escapeHtml(site.prUrl)}">pull request opened</a>. It goes live on the site once the build passes.</p>`;
+  }
+  return `<p class="error">Tip page not published: ${escapeHtml(site.error || site.status)}. Ask Claude to add it.</p>`;
+}
+
 function done(post) {
-  return page('Posted', `<h1>Posted</h1><p><a href="${escapeHtml(post.postUrl)}">Open the post on LinkedIn</a></p><p class="muted">Tell Claude "done" so it updates the calendar.</p>`);
+  return page('Posted', `<h1>Posted</h1><p><a href="${escapeHtml(post.postUrl)}">Open the post on LinkedIn</a></p>${siteLine(post)}<p class="muted">Tell Claude "done" so it updates the calendar.</p>`);
 }
 
 export async function onRequestGet({ request, env, params }) {
@@ -34,6 +44,7 @@ export async function onRequestGet({ request, env, params }) {
     ${tokenLine}${failed}
     <pre>${escapeHtml(post.text)}</pre>
     <p class="muted">${chars} characters.</p>
+    ${post.sitePage ? `<p class="muted">Also publishes the tip page /resources/tips/${escapeHtml(post.sitePage.slug)} on sergiopanea.com.</p>` : ''}
     <form method="post"><button type="submit"${token.connected ? '' : ' disabled'}>Post now</button></form>`);
 }
 
@@ -83,5 +94,13 @@ export async function onRequestPost({ request, env, params }) {
   const posted = { ...post, status: 'posted', urn, postUrl: postUrl(urn), postedAt: new Date().toISOString() };
   await putPost(env, posted);
   await env.LINKEDIN_KV.put(`posted:${post.hash}`, JSON.stringify({ id: post.id, postUrl: posted.postUrl, postedAt: posted.postedAt }), { expirationTtl: 365 * 86400 });
+
+  // The same tap is Sergio's OK to publish the tip page (decided 9 Dec 2026). A failure here
+  // never undoes the LinkedIn post; it is shown on the page and in /linkedin/status.
+  const site = await openTipPr(env, posted);
+  if (site) {
+    posted.site = site;
+    await putPost(env, posted);
+  }
   return done(posted);
 }
