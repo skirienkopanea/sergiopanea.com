@@ -6,13 +6,13 @@ import Subscribe from '../components/Subscribe.astro';
 // to be a separate, optional choice. So the course sign-up is an email to Sergio, and the
 // newsletter has its own form below it, which people can skip.
 const SIGNUP_SUBJECT = 'Free Claude course: sign me up';
-const SIGNUP_BODY = 'Hi Sergio,\n\nPlease save me a spot in the free Claude course starting Friday 8 January 2027.\n\nName:\nWhat I want Claude to help me with:\n';
+const SIGNUP_BODY = 'Hi Sergio,\n\nPlease save me a spot in the free Claude course starting Friday 15 January 2027.\n\nName:\nOnline or in person:\nWhat I want Claude to help me with:\n';
 const signupHref = `mailto:sergio@sergiopanea.com?subject=${encodeURIComponent(SIGNUP_SUBJECT)}&body=${encodeURIComponent(SIGNUP_BODY)}`;
 
 // Source: the agreed workshop plan (11 sessions). Sessions 1-5 are the core, 6-9 an optional
 // advanced block, then everyone comes back together for 10 and the finale.
 const sessions = [
-  { label: 'session 01', name: 'Getting started: account, chats, Projects', build: 'A Project for your brand and a brand brief, written by letting Claude interview you.', takeaway: 'Let Claude interview you.' },
+  { label: 'session 01', name: 'Getting started: account, chats, Projects and threads', build: 'A Project for your brand and a brand brief, written by letting Claude interview you.', takeaway: 'Let Claude interview you.' },
   { label: 'session 02', name: 'Your website live', build: 'Claude does the clicks in the browser: your site in GitHub with save points, online at a free pages.dev address.', takeaway: "Don't follow Claude's steps: let Claude do the clicks for you.", mine: '/hot, a skill that browses read-only and drafts replies to trending posts.' },
   { label: 'session 03', name: 'Make it yours', build: 'Your brand in one file your Project always points to, and a landing page with about 5 products or services.', takeaway: 'Tell Claude once, so you never repeat yourself.' },
   { label: 'session 04', name: 'Skills and your Instagram content agent', build: 'Two skills (your writing style, Instagram post) and your first scheduled task: an agent that drafts a week of posts every Monday.', takeaway: 'Claude has to take work away from you, not give you more work.', mine: '/draft writes my next post; /plan tidies my content calendar.' },
@@ -25,18 +25,18 @@ const sessions = [
   { label: 'finale', name: 'Showcase and guest lecture', build: 'Everyone presents their project. Then a guest from a real business that runs on Claude.', takeaway: 'Everyone can copy an app, but nobody can copy who you are.' },
 ];
 ---
-<Base title="Free Claude course" description="A free weekly Claude workshop in Alicante: build your own online shop or project with Claude, no coding needed. Fridays, starting 8 January 2027.">
+<Base title="Free Claude course" description="A weekly Claude workshop: build your own online shop or project with Claude, no coding needed. Free online, or in person in Alicante. Fridays, starting 15 January 2027.">
   <div class="page-head">
-    <p class="prompt">$ ./course --start 2027-01-08</p>
-    <p class="dim" style="margin:0 0 8px">Free course · Fridays · Alicante</p>
+    <p class="prompt">$ ./course --start 2027-01-15</p>
+    <p class="dim" style="margin:0 0 8px">Fridays · free online · in person in Alicante</p>
     <h1>Free Claude course</h1>
-    <p class="lead">Build your own online shop, or your own project, with Claude doing the heavy lifting: a live website, helper agents and a morning brief that runs by itself. No coding background needed. One session a week in Alicante, starting Friday 8 January 2027.</p>
+    <p class="lead">Build your own online shop, or your own project, with Claude doing the heavy lifting: a live website, helper agents and a morning brief that runs by itself. No coding background needed. One session a week, starting Friday 15 January 2027: join free online on this site, or in person in Alicante for 5 € with coffee included.</p>
   </div>
 
   <section class="subscribe" aria-labelledby="signup-title" style="margin-top:0">
     <p class="prompt">$ signup --course</p>
     <h2 id="signup-title">Save your spot</h2>
-    <p class="dim">Free. Send me a short email and I'll reply with the time, the place and what to bring. Spots are limited.</p>
+    <p class="dim">Send me a short email, say if you'll join online (free) or in person (5 €, coffee included), and I'll reply with the time and what to bring. In-person spots are limited.</p>
     <p style="margin:16px 0 8px"><a class="btn btn-primary" href={signupHref}>sign me up by email</a></p>
     <p class="dim small">No email app on this device? Write to <a href="mailto:sergio@sergiopanea.com">sergio@sergiopanea.com</a> with the subject "Free Claude course". I use your email only to organize the course. See the <a href="/privacy">privacy policy</a>.</p>
   </section>
@@ -45,11 +45,12 @@ const sessions = [
     <p class="prompt">$ cat ./course/format</p>
     <h2>How it works</h2>
     <ul class="muted" style="max-width:720px;padding-left:22px">
-      <li><strong>One session a week on Fridays</strong>, in person in Alicante, starting 8 January 2027. Each session is a short talk, then hands-on time with help.</li>
+      <li><strong>One session a week on Fridays</strong>, starting 15 January 2027. Each session is a short talk, then hands-on time with help.</li>
+      <li><strong>Online or in person.</strong> Join online on this site for free, or come in person for 5 €, coffee included, at <a href="https://www.instagram.com/citalent.boutique/" rel="noopener">CITALENT</a>, Pl. Portal de Elche 6, 1º, 03001 Alicante.</li>
       <li><strong>Sessions 1 to 5 are the core.</strong> Sessions 6 to 9 are optional advanced sessions; if you're behind, use them to catch up with my help.</li>
       <li><strong>Slides online after each session</strong>, so you can catch up if you miss one.</li>
       <li><strong>Live support by email</strong> while the course runs: stuck on something, write to me.</li>
-      <li><strong>Free.</strong> Nothing to buy from me. You need a Claude account; the later sessions (connectors, scheduled tasks, Claude Code) will probably need a paid Claude plan. GitHub and Cloudflare have free tiers, and a custom domain is optional.</li>
+      <li><strong>What you need.</strong> You need a Claude account; the later sessions (connectors, scheduled tasks, Claude Code) will probably need a paid Claude plan. GitHub and Cloudflare have free tiers, and a custom domain is optional.</li>
     </ul>
   </section>
 
