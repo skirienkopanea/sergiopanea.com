@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const courses = [
+  { href: '/courses/claude', name: 'claude/', meta: 'Fridays from 15 January 2027 · free online · in person in Alicante', text: 'Build your own online shop or project with Claude doing the heavy lifting. No coding background needed.' },
+];
+---
+<Base title="Courses" description="Free courses by Sergio Panea: learn to get real work done with Claude, online or in person in Alicante.">
+  <div class="page-head">
+    <p class="prompt">$ ls ./courses</p>
+    <h1>Courses</h1>
+    <p class="lead">Free courses on getting real work done with Claude. Join online, or in person in Alicante.</p>
+  </div>
+  <div class="grid">
+    {courses.map((c) => (
+      <a class="card" href={c.href}>
+        <h3>{c.name}</h3>
+        <p class="dim small">{c.meta}</p>
+        <p>{c.text}</p>
+      </a>
+    ))}
+  </div>
+</Base>
