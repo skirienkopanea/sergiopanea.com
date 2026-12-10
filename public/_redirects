@@ -1,0 +1,3 @@
+# Permanent redirects (Cloudflare Pages). /course is linked from LinkedIn and course material.
+/course    /claude          301
+/course/*  /claude/:splat   301
