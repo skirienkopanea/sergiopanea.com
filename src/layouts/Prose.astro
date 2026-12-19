@@ -15,3 +15,33 @@ const { title, description, prompt, kicker } = frontmatter;
     <slot />
   </article>
 </Base>
+<style is:global>
+  .prose [data-copy-prompt][hidden] { display: none; }
+  .prose #setup summary { cursor: pointer; margin-top: 1rem; }
+  .prose :is(#setup, #permanent) pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy-prompt]')) {
+    const target = document.getElementById(button.dataset.copyPrompt!);
+    const code = target?.querySelector('pre code');
+    if (!code?.textContent) continue;
+    const label = button.textContent;
+    button.hidden = false;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent!.trim());
+        button.textContent = 'Copied';
+      } catch {
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        button.textContent = 'Use your device’s Copy command';
+      }
+      setTimeout(() => { button.textContent = label; }, 3000);
+    });
+  }
+</script>
