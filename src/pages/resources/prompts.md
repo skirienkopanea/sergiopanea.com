@@ -139,7 +139,7 @@ Done means: [how we'll both know the task is complete]
 
 ## 2. Interview me first
 
-Most bad answers come from missing context. Let Claude ask for it.
+Most bad answers come from missing context. Let your assistant ask for it.
 
 ```
 Before you start, ask me the questions you need to do this well. Ask them one at a time, and suggest a default answer for each one so I can just say "default" when I don't care.
@@ -147,7 +147,7 @@ Before you start, ask me the questions you need to do this well. Ask them one at
 
 ## 3. Challenge my plan
 
-Claude is more useful as a critic than as a yes-man.
+Ask your assistant to challenge your assumptions and explain where your plan could fail.
 
 ```
 Here's my plan: [plan]. Before we build anything, tell me what's wrong with it, give me 3 alternative approaches with their trade-offs as a table, and recommend one.
@@ -161,9 +161,9 @@ When a chat gets long or you want to switch models, start clean.
 Write a handover summary I can paste into a new chat: the goal, the decisions we made and why, the current state, and the next steps. Leave out anything we tried and dropped.
 ```
 
-## 5. Claude Project instructions for a content assistant
+## 5. Project instructions for a content assistant
 
-The instructions I use for my LinkedIn posts, as a starting point for your own. Paste them into a Claude Project's instructions and adapt the voice and the series. A Project is an assistant, not an agent: it thinks and decides with you, and it only works when you ask.
+The instructions I use for my LinkedIn posts, as a starting point for your own. Paste them into your project instructions and adapt the voice and the series. A Project is an assistant, not an agent: it thinks and decides with you, and it only works when you ask.
 
 ```
 You are my LinkedIn content assistant. I'm [name], a [role] in [place].
@@ -174,7 +174,7 @@ End with one question that invites comments.
 After each draft, give me honest feedback: what's weak, what could get more reach. Never post anything yourself.
 ```
 
-## 6. Plan a website with Claude
+## 6. Plan a website with AI
 
 The full interview prompt I used to plan this website is on the [examples page](/resources/examples).
 
@@ -182,9 +182,9 @@ The full interview prompt I used to plan this website is on the [examples page](
 
 The setup behind [Tip #3](/resources/tips/your-marketing-agent-isnt-an-agent): one main Project that thinks, decides and asks you, plus subagents: workers it hands one job each. These are simplified examples based on what we use at Panea Scheffer, not the exact prompts. Change the parts in [brackets].
 
-In Claude Code, each subagent is a Markdown file in your project's `.claude/agents/` folder. Start a new session after adding them, then ask Claude "which subagents do you have?" to check.
+If your tool supports subagents, give each one the corresponding instructions below. Otherwise, start three separate chats, paste one role into each and bring the results back to the main chat.
 
-**The main project's rules** (add them to your Project instructions or CLAUDE.md):
+**The main project's rules** (add them to your Project instructions):
 
 ```
 You coordinate my work on [my website]. You write the content yourself, because it needs my back-and-forth and my approval.
@@ -193,7 +193,7 @@ Subagents are read-only by default. Only let a subagent change something after I
 After each subagent's report, summarize what it found or changed and what you need from me.
 ```
 
-**The data subagent** (`.claude/agents/data.md`):
+**The data subagent** (`data.md`):
 
 ```
 ---
@@ -206,7 +206,7 @@ When asked for an update, get the latest figures from [your sources], compare th
 Change nothing until the coordinator says the change was approved. Flag any figure you couldn't verify.
 ```
 
-**The features subagent** (`.claude/agents/features.md`):
+**The features subagent** (`features.md`):
 
 ```
 ---
@@ -218,7 +218,7 @@ Never paste scripts or styles into a page's content. Use the design subagent's s
 Before building, propose the approach and what files you'll touch. Build only after approval, then test it on desktop and mobile and report what changed.
 ```
 
-**The design subagent** (`.claude/agents/design.md`):
+**The design subagent** (`design.md`):
 
 ```
 ---

@@ -3,27 +3,27 @@ layout: ../../layouts/Prose.astro
 title: Copy my morning brief
 prompt: $ cat morning-brief.md
 kicker: "Free guide"
-description: The prompt I use to get a daily morning brief from Claude, in my inbox before coffee. Copy it, change the brackets, set it up in 10 minutes.
+description: The prompt I use to get a daily morning brief from AI, in my inbox before coffee. Copy it, change the brackets, set it up in 10 minutes.
 ---
 
 Every morning at 7:18, an email lands in my inbox before I've made coffee. It tells me what's on my calendar, which emails need me, what's still open on my to-do lists, and what happened in AI yesterday. Then it suggests a plan for the day.
 
-I didn't write any code for it. Claude does the work every morning in the cloud, so my laptop can stay off.
+I didn't write any code for it. AI does the work every morning in the cloud, so my laptop can stay off.
 
 Here's how to copy it.
 
 ## What you need
 
-- A Claude plan that includes connectors and scheduled tasks.
-- Your email and calendar connected to Claude. I use Gmail and Google Calendar for personal things, and Microsoft 365 (Outlook) for work.
-- Optional: your to-do list somewhere Claude can read it, like a Claude doc.
+- An AI tool that can access your apps and send scheduled emails. If yours can’t, run the prompt manually and read the brief in chat.
+- Your email and calendar connected to AI. I use Gmail and Google Calendar for personal things, and Microsoft 365 (Outlook) for work.
+- Optional: your to-do list in a document your assistant can read.
 
 ## Set it up in 4 steps
 
-1. **Connect your apps.** Connect your email and calendar in Claude's connector settings. Sign in once and you're done.
+1. **Connect your apps.** Connect your email and calendar in your AI tool’s settings. Check which permissions it requests.
 2. **Copy the prompt below.** Change everything in [brackets]. Delete any section you don't need.
-3. **Ask Claude to schedule it.** Paste this into a new chat: *"Set this up as a scheduled task that runs every day at [7:15] in my timezone:"*, followed by the prompt.
-4. **Run it once now.** Ask Claude to run the task right away, read the email, and tell Claude what to change. My brief got good after three or four rounds of tweaks.
+3. **Ask your assistant to schedule it.** Paste this into a new chat: *"Set this up as a scheduled task that runs every day at [7:15] in my timezone:"*, followed by the prompt.
+4. **Run it once now.** Run the task right away, read the brief and tell your assistant what to change. My brief got good after three or four rounds of tweaks.
 
 ## The prompt
 
@@ -56,7 +56,7 @@ Email the full brief to [your address] and to nobody else, with the subject "Mor
 - **Name your folders.** Filters hide email. If you don't list the folders, the brief misses the same emails you do.
 - **Split work and personal.** I get two separate emails: a work brief on weekdays and a personal one every day. On weekends I only get the personal one.
 - **Ask for a plan, not just a list.** A list of 20 things is noise. "Do these three things before lunch" is what you actually need at 7 am.
-- **Fix it in words.** When something's wrong, don't edit the prompt by hand. Tell Claude what bothered you and let it update the scheduled task.
+- **Fix it in words.** When something's wrong, don't edit the prompt by hand. Tell your assistant what bothered you and let it update the scheduled task.
 
 ## What it looks like
 

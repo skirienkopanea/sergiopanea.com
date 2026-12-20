@@ -1,17 +1,17 @@
 ---
 layout: ../../layouts/Prose.astro
-title: Claude skills
+title: AI skills
 prompt: $ ls ./resources/skills
-description: Free Claude skills to copy and reuse, including /draft for LinkedIn drafts and /post to publish them with one tap.
+description: Free AI skills to copy and reuse, including /draft for LinkedIn drafts and /post to publish them with one tap.
 ---
 
-A skill is a folder of instructions Claude loads when a task needs it, so you explain a workflow once and reuse it forever. You can also call one by name: type `/draft` and Claude runs the `draft` skill.
+A skill is a set of instructions you can reuse in ChatGPT, Claude or Gemini. I save the steps, examples and review rules together so I only have to explain my workflow once.
 
 Two of my skills work as a pair: **/draft** writes my next LinkedIn post, **/post** publishes it, but only after I tap a button. The agents that use them are on the [agents page](/resources/agents).
 
 ## /draft: LinkedIn post drafts
 
-The skill I use every time I ask Claude for my next LinkedIn post. It reads my content calendar, picks the next post that isn't done yet, and writes a draft I can paste straight into LinkedIn, followed by honest feedback.
+I use this skill for every LinkedIn post. It reads my content calendar, picks the next post that isn't done yet, and writes a draft I can paste straight into LinkedIn, followed by honest feedback.
 
 What it handles:
 
@@ -22,12 +22,14 @@ What it handles:
 
 This is a simplified version of mine. Change the parts in [brackets].
 
-### How to install it
+### How to use it in ChatGPT, Claude or Gemini
 
-1. Create a folder called `draft` with a file called `SKILL.md` inside, and paste the text below into it.
-2. **Claude Code:** put the folder in `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
-3. **Claude app:** zip the folder and upload it in the Skills section of your settings.
-4. Type `/draft`, or ask Claude for "my next LinkedIn post". It should pick up the skill on its own.
+1. Copy the instructions below and replace the text in brackets. Save a copy as `draft.md`.
+2. In **ChatGPT** or **Claude**, paste the instructions into a project. In **Gemini**, use a Gem. You can also paste them directly into a chat in any of the three tools.
+3. Attach your content calendar or paste the next row with a sample of your writing.
+4. Ask “Draft my next LinkedIn post and explain why you chose that topic.” Check the date and source row before you use the draft.
+
+I use `/draft` and `/post` as shorthand. They only work as commands if you set them up. Publishing also requires the separate approval system described below.
 
 ### The skill
 
@@ -48,7 +50,7 @@ I'm [name], a [role] in [place]. Goal: [grow an audience on LinkedIn, then ...].
 The series take turns, Monday to Friday. No weekend posts unless I ask.
 
 ## Content calendar
-- Where it lives: [link to your spreadsheet, and which tool or connector Claude uses to read it].
+- Where it lives: [link to your spreadsheet, and which tool or connector the assistant uses to read it].
 - Sheets:
   - Calendar: Date, Series, Post, Format, Status (To do / Drafted / Posted), Notes. The only source of truth for dates and statuses.
   - Tip bank: Idea #, Tip, Calendar label (e.g. "Tip #6"), The idea, Notes.
@@ -93,7 +95,7 @@ Return the post directly in the chat as rendered text: never in a code block, a 
 
 ## /post: publish a draft with one tap
 
-Drafting is safe. Publishing isn't: once a post is live, everyone sees it. So publishing gets its own skill with one hard rule: **Claude never publishes. It prepares, and I tap.**
+Drafting is safe. Publishing isn't: once a post is live, everyone sees it. So publishing gets its own skill with one hard rule: **I review the draft and tap to publish it myself.**
 
 When I type `/post`:
 
@@ -105,10 +107,10 @@ When I type `/post`:
 
 What makes it safe:
 
-- **Claude has no LinkedIn login.** The LinkedIn connection lives on my website's server, not in Claude.
+- **My assistant has no LinkedIn login.** The LinkedIn connection lives on my website's server, outside the chat.
 - **The confirm page is protected.** Only I can open it, and each link works once.
 - **No accidental repeats.** The server refuses to publish the same text twice.
-- **The key stays secret.** Claude reads it from a setting in its environment and never prints it.
+- **The key stays secret.** My automation reads it from a setting in its environment and never prints it.
 
 The skill itself is short. The work is in the endpoint, a small Cloudflare Worker that talks to the LinkedIn API. I'm not sharing a copy-paste version yet, because setting up a LinkedIn app and a protected page takes some engineering. If you want to build one, the pattern is the useful part: **the AI prepares, a human taps, and the tap is the only way to publish.**
 
@@ -118,4 +120,4 @@ The skill itself is short. The work is in the endpoint, a small Cloudflare Worke
 
 Looking for email triage? That's now an agent: see my [email secretary](/resources/agents#personal-email-secretary).
 
-In the meantime, the [prompts & templates](/resources/prompts) page has ready-to-use instructions you can paste straight into Claude.
+In the meantime, the [prompts & templates](/resources/prompts) page has ready-to-use instructions you can paste into your AI assistant.

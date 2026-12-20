@@ -3,10 +3,10 @@ layout: ../../layouts/Prose.astro
 title: "Cheat sheet: skills, Projects, agents and subagents"
 prompt: $ cat cheat-sheet.md
 kicker: "Free cheat sheet"
-description: What's the difference between a Claude skill, a Project, an agent and a subagent? One table, real examples, and how to keep agents safe.
+description: What's the difference between an AI skill, a Project, an agent and a subagent? One table, real examples, and how to keep agents safe.
 ---
 
-**Skills are what Claude knows. Projects, agents and subagents are who does the work.**
+**A skill describes how to do a task. A project holds the context. Agents and subagents carry out the work.**
 
 People call almost anything an "agent", from a chat with a job title to a team of workers. The useful questions are simpler: who starts the work, who decides the steps, and what the worker may touch.
 
@@ -14,8 +14,8 @@ People call almost anything an "agent", from a chat with a job title to a team o
 
 | | What it is | Started by | Use it for |
 | --- | --- | --- | --- |
-| **Skill** | Know-how: a set of instructions | Claude when it fits, or you | Know-how you repeat |
-| **Project** | A workspace where you think and decide with Claude | You, in a chat | Work that needs your judgement |
+| **Skill** | Know-how: a set of instructions | You or your assistant | Know-how you repeat |
+| **Project** | A workspace where you think and decide with AI | You, in a chat | Work that needs your judgement |
 | **Agent** | A worker that reaches a goal on its own, with tools | A schedule or a trigger | Work that runs without you |
 | **Subagent** | A worker an agent hands one job to, with its own context | The main agent | Isolated, parallel or repetitive work |
 | **Scheduled task** | How you run an agent on a schedule | A clock | Running an agent on time |

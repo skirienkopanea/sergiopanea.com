@@ -44,5 +44,5 @@ export async function onRequestGet({ request, env }) {
     name: me.name || '',
   });
   const expires = new Date(rec.expiresAt).toISOString().slice(0, 10);
-  return page('Connected', `<h1>Connected</h1><p>Posting as <b>${escapeHtml(rec.name)}</b> until <b>${expires}</b>.</p><p class="muted">Tell Claude you reconnected, so it can move the renewal reminder.</p>`);
+  return page('Connected', `<h1>Connected</h1><p>Posting as <b>${escapeHtml(rec.name)}</b> until <b>${expires}</b>.</p><p class="muted">Tell your assistant you reconnected, so it can move the renewal reminder.</p>`);
 }

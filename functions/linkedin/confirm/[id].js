@@ -9,7 +9,7 @@ import {
 import { openTipPr } from '../../../lib/site-tip.js';
 
 function notFound() {
-  return page('Not found', '<h1>Not found</h1><p>This post expired or never existed. Run /post again in Claude.</p>', 404);
+  return page('Not found', '<h1>Not found</h1><p>This post expired or never existed. Run /post again in your AI workspace.</p>', 404);
 }
 
 function siteLine(post) {
@@ -18,11 +18,11 @@ function siteLine(post) {
   if (site.status === 'pr_opened') {
     return `<p>Tip page: <a href="${escapeHtml(site.prUrl)}">pull request opened</a>. It goes live on the site once the build passes.</p>`;
   }
-  return `<p class="error">Tip page not published: ${escapeHtml(site.error || site.status)}. Ask Claude to add it.</p>`;
+  return `<p class="error">Tip page not published: ${escapeHtml(site.error || site.status)}. Ask your assistant to add it.</p>`;
 }
 
 function done(post) {
-  return page('Posted', `<h1>Posted</h1><p><a href="${escapeHtml(post.postUrl)}">Open the post on LinkedIn</a></p>${siteLine(post)}<p class="muted">Tell Claude "done" so it updates the calendar.</p>`);
+  return page('Posted', `<h1>Posted</h1><p><a href="${escapeHtml(post.postUrl)}">Open the post on LinkedIn</a></p>${siteLine(post)}<p class="muted">Tell your assistant "done" so it updates the calendar.</p>`);
 }
 
 export async function onRequestGet({ request, env, params }) {
