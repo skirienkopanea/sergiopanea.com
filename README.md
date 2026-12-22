@@ -70,7 +70,7 @@ For a tip, `/post` can send the tip page with the draft (`sitePage: { slug, mark
 
 Test the text conversion: `npm test`.
 
-## Newsletter approval (Boletín en una botella / Newsletter in a bottle)
+## Newsletter approval (Newsletter en una botella / Newsletter in a bottle)
 
 Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the day it goes out, any day of the week), which is also its page in the archive at `/newsletter`.
 

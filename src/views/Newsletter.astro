@@ -13,7 +13,7 @@ const day = (d: any) => new Date(`${(d instanceof Date ? d.toISOString() : Strin
 issues.sort((a, b) => day(b.frontmatter.date).getTime() - day(a.frontmatter.date).getTime());
 const fmt = (d: any) => day(d).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const t = {
-  es: { description: 'Números anteriores de Boletín en una botella: consejos y noticias de IA, cuando hay algo que merece la pena.', lead: 'Te escribo cuando publico algo nuevo o quiero compartir algo que merece la pena, sin día fijo. Gratis, y en inglés por ahora.', sub: ['/#subscribe-title', 'Suscribirme'], none: 'Todavía no hay ninguno. El primero está en camino.' },
+  es: { description: 'Números anteriores de Newsletter en una botella: consejos y noticias de IA, cuando hay algo que merece la pena.', lead: 'Te escribo cuando publico algo nuevo o quiero compartir algo que merece la pena, sin día fijo. Gratis, y en inglés por ahora.', sub: ['/#subscribe-title', 'Suscribirme'], none: 'Todavía no hay ninguno. El primero está en camino.' },
   en: { description: 'Past issues of Newsletter in a bottle: AI tips and news, whenever there is something worth sharing.', lead: 'I write when I post something new or have something worth sharing, on no fixed schedule. Free.', sub: ['/en#subscribe-title', 'Subscribe'], none: 'No issues yet. The first one is on its way.' },
 }[lang];
 ---
