@@ -36,6 +36,7 @@ const PAGES: [es: string, en: string][] = [
   ['/recursos/consejos/deja-de-vivir-en-un-chat-interminable', '/resources/tips/stop-living-in-one-long-chat'],
   ['/recursos/consejos/deja-de-jugar-a-los-sims-con-tus-agentes', '/resources/tips/stop-playing-the-sims-with-your-ai-agents'],
   ['/recursos/consejos/dale-a-claude-la-grabacion-no-tu-descripcion', '/resources/tips/give-claude-the-recording-not-your-description'],
+  ['/recursos/consejos/deja-de-mudar-tus-proyectos-con-cada-modelo-nuevo', '/resources/tips/stop-moving-your-projects-to-every-new-model'],
 ];
 
 const toEn = new Map(PAGES);
