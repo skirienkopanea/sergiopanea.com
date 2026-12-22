@@ -21,7 +21,7 @@ Claude funciona mejor como equipo que como asistente.
 
 ## Un ejemplo real: Panea Scheffer
 
-En [Panea Scheffer](https://paneascheffer.com/en/), la asesoría para compradores de vivienda que dirige Magdalena Panea Scheffer, todo pasaba por un solo proyecto de Claude: buscar datos del mercado, escribir artículos, retocar el CSS y pegar calculadoras en los artículos.
+En [Panea Scheffer](https://paneascheffer.com/es/), la asesoría para compradores de vivienda que dirige Magdalena Panea Scheffer, todo pasaba por un solo proyecto de Claude: buscar datos del mercado, escribir artículos, retocar el CSS y pegar calculadoras en los artículos.
 
 Así que lo dividí en un equipo:
 
@@ -34,7 +34,7 @@ Antes, cada cifra se escribía a mano en cada artículo. Ahora Magdalena aprueba
 
 También pasé el trabajo repetitivo a Sonnet, un modelo más barato. Magdalena comparó su consumo antes y después: cerca de un 75 % menos de tokens.
 
-## Lo mejor: cada subagente va por su carril
+## Lo mejor: cada subagente se ocupa de lo suyo
 
 - ¿Nueva paleta de colores? Se cambia una vez y todos los artículos la siguen.
 - ¿Nueva calculadora de gastos? Se construye una vez y sirve en cualquier artículo, en los 8 idiomas de la web.
@@ -55,9 +55,9 @@ Crea un subagente de datos con Sonnet. Consigue las últimas cifras de cada muni
 
 ## La regla
 
-**Proyectos para decidir. Subagentes para cada carril.**
+**Proyectos para decidir. Subagentes para ejecutar.**
 
-No se trata de que Claude haga más. Se trata de que dediques menos tiempo a un trabajo que nunca te necesitó.
+No se trata de que Claude haga más. Se trata de que dediques menos tiempo a un trabajo que puede salir sin ti.
 
 ¿Cuál es la tarea más repetitiva que te encantaría delegar?
 

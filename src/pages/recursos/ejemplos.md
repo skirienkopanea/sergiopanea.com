@@ -27,7 +27,7 @@ Agrupa las preguntas por tema, numéralas y sugiere una respuesta por defecto en
 
 Cubre al menos:
 
-1. El briefing: qué quiero conseguir, por qué importa, los límites que hay que respetar (presupuesto mensual y puntual, tiempo que puedo dedicar, fecha límite, herramientas que no voy a usar), cómo será el resultado el día que se publique y cómo sabremos que el primer borrador está completo («terminado significa»).
+1. El briefing: qué quiero conseguir, por qué importa, los límites que hay que respetar (presupuesto mensual y puntual, tiempo que puedo dedicar, fecha límite, herramientas que no voy a usar), cómo será el resultado el día que se publique y cómo sabremos que el primer borrador está completo («estará terminado cuando»).
 2. Público: para quién es la web y qué quiero que haga quien la visite.
 3. Alcance: qué páginas son de verdad en la primera versión y cuáles pueden esperar.
 4. Dominio: qué nombre, y si es fácil de decir, escribir y recordar. Llévame la contraria si mi idea no es buena.
@@ -46,7 +46,7 @@ Lo que cambió gracias a esa entrevista: mi dominio, mi hosting (de un plan de p
 
 ## Panea Scheffer: asistentes de IA para un negocio familiar
 
-[Panea Scheffer](https://paneascheffer.com) es el servicio de personal shopper inmobiliario de mi familia en la Costa Blanca: ayudamos a encontrar casa en todo el mercado, no solo en los portales.
+[Panea Scheffer](https://paneascheffer.com/es/) es el servicio de personal shopper inmobiliario de mi familia en la Costa Blanca: ayudamos a encontrar casa en todo el mercado, no solo en los portales.
 
 - La web funciona con WordPress en 8 idiomas.
 - Dos asistentes de IA trabajan en ella, cada uno con su cuenta y su jefe: uno trabaja para mí y el otro para la directora.
@@ -67,7 +67,7 @@ Lo que cambió:
 
 - Antes las cifras se escribían a mano en cada artículo. Ahora ella aprueba un informe y se actualizan todas las páginas.
 - El trabajo repetitivo usa un modelo más barato. Medido antes y después: cerca de un 75 % menos de tokens.
-- Cada subagente va por su carril. Una paleta nueva se cambia una vez, y una calculadora se construye una vez y se reutiliza en todos los artículos, en los 8 idiomas.
+- Cada subagente se ocupa de lo suyo. Una paleta nueva se cambia una vez, y una calculadora se construye una vez y se reutiliza en todos los artículos, en los 8 idiomas.
 - Los subagentes son de solo lectura por defecto. Solo cambian la web cuando el proyecto principal recibe un sí.
 
 Lección: un proyecto es tu asistente, donde piensas y decides; un subagente es un trabajador al que le da un encargo. Más en el [consejo 3](/recursos/consejos/tu-agente-de-marketing-no-es-un-agente), y prompts de ejemplo para subagentes en la [página de prompts](/recursos/prompts#7-un-equipo-de-subagentes).

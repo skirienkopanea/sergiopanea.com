@@ -12,7 +12,7 @@ Ese pack gratis de skills para «crecer en LinkedIn» parece un regalo. Puede se
 
 ## Por qué importa
 
-Una skill o un conector funciona con el acceso de tu Claude: tus archivos, tu correo, tus cuentas. La mayoría de las skills públicas no dan problemas. Pero algunas esconden instrucciones que la IA sigue sin que te enteres (inyección de prompts), o scripts que hacen cosas que nunca pediste.
+Una skill o un conector puede llegar a todo lo que ya le has abierto a Claude: tus archivos, tu correo, tus cuentas. La mayoría de las skills públicas no dan problemas. Pero algunas esconden instrucciones que la IA sigue sin que te enteres (inyección de prompts), o scripts que hacen cosas que nunca pediste.
 
 Los investigadores de seguridad ya han empezado a contar. Una auditoría de Snyk de unas 4.000 skills públicas (febrero de 2026) encontró un problema crítico en el 13,4 %: malware, inyección de prompts o claves expuestas. Ese mismo mes se documentó una campaña coordinada de más de 30 skills maliciosas dirigida a usuarios de Claude Code.
 

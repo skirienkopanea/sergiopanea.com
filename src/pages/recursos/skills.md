@@ -24,7 +24,7 @@ Esta es una versión simplificada de la mía. Cambia lo que está entre [corchet
 ### Cómo usarla en ChatGPT, Claude o Gemini
 
 1. Copia las instrucciones de abajo y cambia el texto entre corchetes. Guarda una copia como `draft.md`.
-2. En **ChatGPT** o **Claude**, pega las instrucciones en un proyecto. En **Gemini**, usa una Gem. También puedes pegarlas directamente en un chat de cualquiera de las tres.
+2. En **ChatGPT** o **Claude**, pega las instrucciones en un proyecto. En **Gemini**, usa un Gem. También puedes pegarlas directamente en un chat de cualquiera de las tres.
 3. Adjunta tu calendario de contenido o pega la siguiente fila junto con una muestra de cómo escribes.
 4. Pide «Escribe mi siguiente post de LinkedIn y explica por qué has elegido ese tema». Comprueba la fecha y la fila de origen antes de usar el borrador.
 

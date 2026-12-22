@@ -17,4 +17,4 @@ El código fuente y el diseño de la web se publican con licencia MIT en un [rep
 
 ## Exactitud
 
-El contenido se comparte a título informativo. Intento que sea correcto y esté al día, pero las herramientas de IA cambian rápido, así que comprueba los detalles importantes antes de confiar en ellos. Los enlaces a otras webs están para tu comodidad; no soy responsable de su contenido.
+El contenido se comparte a título informativo. Intento que sea correcto y esté al día, pero las herramientas de IA cambian rápido, así que comprueba los detalles importantes antes de confiar en ellos. Los enlaces a otras webs son solo una referencia; no soy responsable de su contenido.
