@@ -1,0 +1,52 @@
+---
+// Not in the menu (Sergio, 22 Dec 2026). Kept online for links that already point here.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  es: {
+    title: 'Servicios', description: 'Sesiones, talleres y charlas gratis sobre IA con Sergio Panea, en Alicante y online.',
+    h1: 'Aprende IA conmigo', lead: 'Aquí todo es gratis. Ayudo a personas y organizaciones a sacar adelante su trabajo de verdad con la IA, en español o en inglés, en Alicante u online.',
+    ask: 'Pide tu plaza',
+    items: [
+      ['sesiones', 'Sesiones en directo gratis', 'Para emprendedores, autónomos y equipos pequeños.', 'Sesiones online para preparar la IA para tu trabajo real: tus correos, documentos, planificación y contenido. Te llevas proyectos, skills y prompts que siguen funcionando después de la llamada.'],
+      ['talleres', 'Talleres gratis para organizaciones', 'Para empresas, asociaciones y equipos, en Alicante u online.', 'Talleres prácticos para tu equipo, con vuestras propias tareas en lugar de demos genéricas. Desde los primeros pasos con la IA hasta agentes, skills y automatizaciones.'],
+      ['charlas', 'Charlas gratis', 'Para eventos, asociaciones y congresos.', 'Charlas prácticas sobre cómo las personas y las empresas sacan provecho de la IA, con demos en directo. En español o en inglés.'],
+    ],
+    unsure: '¿No sabes qué necesitas?', unsureText: 'Mándame un mensaje corto con lo que te gustaría que la IA hiciera por ti y te respondo con una propuesta. Las plazas son limitadas, porque hago esto en mi tiempo libre.',
+  },
+  en: {
+    title: 'Services', description: 'Free AI sessions, workshops and talks by Sergio Panea, in Alicante and online.',
+    h1: 'Learn AI with me', lead: 'Everything here is free. I help people and organizations get real work done with AI, in English or Spanish, in Alicante or online.',
+    ask: 'Ask for a spot',
+    items: [
+      ['sessions', 'Free live sessions', 'For solo entrepreneurs, freelancers and small teams.', 'Online sessions where we set up AI for your real work: your emails, documents, planning and content. You leave with Projects, skills and prompts that keep working after the call.'],
+      ['workshops', 'Free workshops for organizations', 'For companies, associations and teams, in Alicante or online.', 'Hands-on workshops for your team, built around your own tasks instead of generic demos. From first steps with AI to agents, skills and automations.'],
+      ['talks', 'Free talks', 'For events, associations and conferences.', 'Practical talks on how people and companies actually get value from AI, with live demos. In English or Spanish.'],
+    ],
+    unsure: 'Not sure what you need?', unsureText: "Send me a short message about what you'd like AI to do for you. I'll reply with a suggestion. Spots are limited, since I do this in my free time.",
+  },
+}[lang];
+---
+<Base title={t.title} description={t.description}>
+  <Fragment slot="head">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </Fragment>
+  <div class="links">
+    {t.items.map(([id, name, who, text]) => (
+      <div id={id}>
+        <span class="tag">{who}</span>
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <a class="btn btn-ghost" href={`mailto:sergio@sergiopanea.com?subject=${encodeURIComponent(name)}`}>{t.ask}</a>
+      </div>
+    ))}
+  </div>
+  <section>
+    <h2>{t.unsure}</h2>
+    <p>{t.unsureText}</p>
+    <a class="btn btn-primary" href="mailto:sergio@sergiopanea.com">sergio@sergiopanea.com</a>
+  </section>
+</Base>

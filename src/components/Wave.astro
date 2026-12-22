@@ -1,0 +1,35 @@
+---
+// The wave edge between two blocks of colour. Every wave on the site uses this one shape, height
+// and alignment, so crests sit above crests and dips above dips all the way down the page.
+//   sea:   blue above, with two lines of foam. What's below shows through.
+//   shore: the same line, but the sand below is filled and what's above shows through.
+//   fill:  a plain edge. `color` fills everything below it.
+interface Props { kind?: 'sea' | 'shore' | 'fill'; color?: string; bottle?: boolean }
+const { kind = 'fill', color = 'var(--sand)', bottle = false } = Astro.props;
+const line = (y: number) => {
+  let d = `M-484 ${y}`;
+  for (let i = 0; i < 8; i++) d += `c54.7 ${i % 2 ? 48 : -48} 233.3 ${i % 2 ? 48 : -48} 288 0`;
+  return d;
+};
+---
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 110" preserveAspectRatio="xMaxYMid slice">
+  {bottle && (
+    <g transform="translate(1092 56) rotate(-20)">
+      <path d="M-62 -25H12C30 -25 34 -10 50 -10H70V10H50C34 10 30 25 12 25H-62A14 14 0 0 1 -76 11V-11A14 14 0 0 1 -62 -25Z" fill="#8FBFC6" />
+      <rect x="-58" y="-13" width="70" height="26" rx="4" fill="#FFFDF8" />
+      <rect x="-28" y="-13" width="9" height="26" fill="#BC5B51" />
+      <path d="M-62 -18H8" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".75" />
+      <rect x="66" y="-13" width="9" height="26" rx="3" fill="#6FA6AE" />
+      <rect x="75" y="-8" width="15" height="16" rx="3" fill="#B98B58" />
+    </g>
+  )}
+  {kind === 'sea' && <path d={`${line(46)}V-9H-484Z`} style="fill: var(--sea)" />}
+  {kind === 'shore' && <path d={`${line(46)}V119H-484Z`} style="fill: var(--sand)" />}
+  {kind === 'fill' && <path d={`${line(55)}V119H-484Z`} style={`fill: ${color}`} />}
+  {kind !== 'fill' && (
+    <g fill="none" stroke="#FFFFFF">
+      <path d={line(46)} stroke-width="12" />
+      <path d={line(69)} stroke-width="4" opacity=".8" />
+    </g>
+  )}
+</svg>

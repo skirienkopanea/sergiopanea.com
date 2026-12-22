@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { NEWSLETTER, type Lang } from '../i18n';
+
+// Every issue is a Markdown file in src/pages/newsletter named <YYYY-MM-DD>.md, with frontmatter
+// title, issue, date, summary. The newsletter agent adds it in a pull request; merging it
+// schedules the email in Buttondown (see README). Issues are in English.
+const { lang } = Astro.props as { lang: Lang };
+const issues = (Object.values(import.meta.glob('../pages/newsletter/*.md', { eager: true })) as any[])
+  .filter((p) => p.frontmatter.issue);
+// The date may arrive as "2026-12-12", a Date, or "2026-12-12T00:00:00.000Z": keep the day only.
+const day = (d: any) => new Date(`${(d instanceof Date ? d.toISOString() : String(d)).slice(0, 10)}T00:00:00Z`);
+issues.sort((a, b) => day(b.frontmatter.date).getTime() - day(a.frontmatter.date).getTime());
+const fmt = (d: any) => day(d).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const t = {
+  es: { description: 'Números anteriores de Boletín en una botella: consejos y noticias de IA, cuando hay algo que merece la pena.', lead: 'Te escribo cuando publico algo nuevo o quiero compartir algo que merece la pena, sin día fijo. Gratis, y en inglés por ahora.', sub: ['/#subscribe-title', 'Suscribirme'], none: 'Todavía no hay ninguno. El primero está en camino.' },
+  en: { description: 'Past issues of Newsletter in a bottle: AI tips and news, whenever there is something worth sharing.', lead: 'I write when I post something new or have something worth sharing, on no fixed schedule. Free.', sub: ['/en#subscribe-title', 'Subscribe'], none: 'No issues yet. The first one is on its way.' },
+}[lang];
+---
+<Base title={NEWSLETTER[lang]} description={t.description}>
+  <Fragment slot="head">
+    <h1>{NEWSLETTER[lang]}</h1>
+    <p class="lead">{t.lead}</p>
+    <div class="actions"><a class="btn btn-yellow" href={t.sub[0]}>{t.sub[1]}</a></div>
+  </Fragment>
+  {issues.length === 0 ? <p>{t.none}</p> : (
+    <div class="links">
+      {issues.map((i) => (
+        <a href={i.url}>
+          <span class="tag">{i.frontmatter.issue} · {fmt(i.frontmatter.date)}</span>
+          <div lang="en"><h3>{i.frontmatter.title}</h3><p>{i.frontmatter.summary}</p></div>
+        </a>
+      ))}
+    </div>
+  )}
+</Base>

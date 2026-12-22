@@ -1,17 +1,36 @@
 ---
 // Newsletter signup. Posts straight to Buttondown (no JavaScript, no cookies on this site).
 // Change BUTTONDOWN_USERNAME if the Buttondown account uses a different username.
+import { NEWSLETTER, type Lang } from '../i18n';
 const BUTTONDOWN_USERNAME = 'sergiopanea';
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  es: {
+    text: 'Te escribo cuando publico algo nuevo o quiero compartir algo que merece la pena, sin día fijo. Gratis, sin spam, y te das de baja cuando quieras.',
+    email: 'Tu email', placeholder: 'tu@email.com', button: 'Suscribirme',
+    note: 'Tu email se guarda en Buttondown, la herramienta que uso para el boletín. Más en la', policy: 'política de privacidad', href: '/privacidad',
+  },
+  en: {
+    text: 'I write when I post something new or have something worth sharing, on no fixed schedule. Free, no spam, unsubscribe anytime.',
+    email: 'Your email', placeholder: 'you@example.com', button: 'Subscribe',
+    note: 'Your email is stored by Buttondown, the newsletter tool I use. See the', policy: 'privacy policy', href: '/privacy',
+  },
+}[lang];
 ---
 <section class="subscribe" aria-labelledby="subscribe-title">
-  <p class="prompt">$ subscribe --weekly</p>
-  <h2 id="subscribe-title">Sergio's AI Notes</h2>
-  <p class="dim">Free tips and an AI news report, once a week, every Saturday. No spam, unsubscribe anytime.</p>
-  <form action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`} method="post" target="_blank">
-    <label for="bd-email" class="sr-only">Email</label>
-    <input type="email" name="email" id="bd-email" placeholder="you@example.com" required autocomplete="email" />
-    <input type="hidden" name="embed" value="1" />
-    <button type="submit">Subscribe</button>
-  </form>
-  <p class="dim small">Your email is stored by Buttondown, the newsletter tool I use. See the <a href="/privacy">privacy policy</a>.</p>
+  <div>
+    <h2 id="subscribe-title">{NEWSLETTER[lang]}</h2>
+    <p>{t.text}</p>
+  </div>
+  <div>
+    <form action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`} method="post" target="_blank">
+      <div class="field">
+        <label for="bd-email">{t.email}</label>
+        <input type="email" name="email" id="bd-email" placeholder={t.placeholder} required autocomplete="email" />
+      </div>
+      <input type="hidden" name="embed" value="1" />
+      <button class="btn btn-primary" type="submit">{t.button}</button>
+    </form>
+    <p class="small">{t.note} <a href={t.href}>{t.policy}</a>.</p>
+  </div>
 </section>

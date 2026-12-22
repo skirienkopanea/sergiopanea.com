@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { COURSE, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  es: {
+    title: 'Recursos', description: 'Recursos gratis sobre IA: consejos, skills, prompts y ejemplos reales de Sergio Panea.',
+    h1: 'Recursos gratis', lead: 'Todo lo que me resulta útil al trabajar con la IA acaba aquí. Gratis para leer, copiar y reutilizar.',
+    links: [
+      ['/recursos/consejos', 'Consejos', 'La serie «Estás usando mal Claude»: un error habitual en cada consejo y cómo arreglarlo.'],
+      ['/recursos/chuleta', 'Chuleta', 'Skills, proyectos, agentes y subagentes en una tabla: qué es cada cosa, quién la pone en marcha y cuándo usarla.'],
+      ['/recursos/skills', 'Skills', 'Skills de IA gratis para copiar y reutilizar: /draft escribe mis posts de LinkedIn y /post los publica con un toque.'],
+      ['/recursos/agentes', 'Agentes', 'Mis cinco agentes: planificador de contenido, redactor de LinkedIn, redactor del boletín, resumen matinal y secretario de correo. Qué puede tocar cada uno y sus reglas de seguridad.'],
+      ['/recursos/prompts', 'Prompts', 'Prepara un proyecto compartido en ChatGPT, Claude y Gemini. Copia prompts para briefings y entrevistas.'],
+      ['/recursos/ejemplos', 'Ejemplos', 'Proyectos reales hechos con IA: lo que funcionó y lo que no.'],
+      ['/recursos/resumen-matinal', 'Resumen matinal', 'Guía gratis: copia mi resumen de cada mañana. Agenda, correo, tareas y noticias en tu bandeja antes del café.'],
+    ],
+    course: 'Curso de agentes de IA', courseText: 'Empieza el viernes 15 de enero de 2027. Gratis online, o presencial en El Campello (Alicante) por 10 € la sesión. En inglés, con preguntas también en español.', courseBtn: 'Ver el curso',
+  },
+  en: {
+    title: 'Resources', description: 'Free AI resources: tips, skills, prompts and real examples from Sergio Panea.',
+    h1: 'Free resources', lead: 'Everything I find useful about working with AI ends up here. Free to read, copy and reuse.',
+    links: [
+      ['/resources/tips', 'Tips', 'The "You\'re using Claude wrong" series: one common mistake per post, and how to fix it.'],
+      ['/resources/cheat-sheet', 'Cheat sheet', 'Skills, Projects, agents and subagents in one table: what each is, who starts it, and when to use it.'],
+      ['/resources/skills', 'Skills', 'Free AI skills you can copy and reuse: /draft writes my LinkedIn posts, /post publishes them after one tap.'],
+      ['/resources/agents', 'Agents', 'My five agents: content planner, LinkedIn drafter, newsletter drafter, morning brief and email secretary. What each may touch, and the safety rules.'],
+      ['/resources/prompts', 'Prompts', 'Set up a shared project in ChatGPT, Claude and Gemini. Copy prompts for briefs and interviews.'],
+      ['/resources/examples', 'Examples', "Real projects built with AI, with what worked and what didn't."],
+      ['/resources/morning-brief', 'Morning brief', 'Free guide: copy my daily morning brief. Calendar, email, to-dos and news in your inbox before coffee.'],
+    ],
+    course: 'AI agents course', courseText: 'Starts Friday 15 January 2027. Free online, or in person in El Campello (Alicante) for €10 a session.', courseBtn: 'See the course',
+  },
+}[lang];
+---
+<Base title={t.title} description={t.description}>
+  <Fragment slot="head">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </Fragment>
+  <div class="links">
+    {t.links.map(([href, name, text]) => <a href={href}><h3>{name}</h3><p>{text}</p></a>)}
+  </div>
+  <section>
+    <h2>{t.course}</h2>
+    <p>{t.courseText}</p>
+    <a class="btn btn-primary" href={COURSE[lang]}>{t.courseBtn}</a>
+  </section>
+</Base>

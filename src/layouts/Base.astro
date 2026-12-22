@@ -1,73 +1,103 @@
 ---
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource-variable/gabarito/wght.css';
 import '../styles/global.css';
+import Wave from '../components/Wave.astro';
+import { pageLanguages, cleanPath, WORKSHOPS } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
+  /** The page draws its own blocks and waves (home page). */
+  bare?: boolean;
 }
 
-const { title, description = 'Sergio Panea helps non-technical people, solo entrepreneurs and organizations get real work done with AI. Free tips, skills, prompts, sessions and talks.' } = Astro.props;
-const fullTitle = title === 'Home' ? 'Sergio Panea · Senior IT Consultant' : `${title} · Sergio Panea`;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-    { href: 'https://workshops.sergiopanea.com', label: './workshops' },
-  { href: '/resources', label: './resources' },
-  { href: '/services', label: './services' },
-  { href: '/about', label: './about' },
-];
+const { lang, es, en, paired } = pageLanguages(Astro.url.pathname);
+const t = {
+  es: {
+    home: '/', role: 'Consultor sénior de TI', skip: 'Saltar al contenido', main: 'Principal', social: 'Redes', legal: 'Legal',
+    description: 'Sergio Panea ayuda a personas, emprendedores y empresas a sacar adelante su trabajo de verdad con la IA. Consejos, prompts, guías y talleres gratis.',
+    nav: [[WORKSHOPS.es, 'Talleres'], ['/recursos', 'Recursos'], ['/sobre-mi', 'Sobre mí'], ['/sobre-mi#contacto', 'Contacto']],
+    legalLinks: [['/aviso-legal', 'Aviso legal'], ['/privacidad', 'Privacidad'], ['/politica-de-cookies', 'Cookies']],
+  },
+  en: {
+    home: '/en', role: 'Senior IT Consultant', skip: 'Skip to content', main: 'Main', social: 'Social', legal: 'Legal',
+    description: 'Sergio Panea helps people, solo entrepreneurs and companies get real work done with AI. Free tips, prompts, guides and workshops.',
+    nav: [[WORKSHOPS.en, 'Workshops'], ['/resources', 'Resources'], ['/about', 'About'], ['/about#contact', 'Contact']],
+    legalLinks: [['/legal-notice', 'About this site'], ['/privacy', 'Privacy'], ['/cookies', 'Cookies']],
+  },
+}[lang];
+
+const { title, description = t.description, bare = false } = Astro.props;
+const fullTitle = title === 'Home' ? `Sergio Panea · ${t.role}` : `${title} · Sergio Panea`;
+const path = cleanPath(Astro.url.pathname);
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+const url = (p: string) => new URL(p, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {paired && (
+    <>
+      <link rel="alternate" hreflang="es" href={url(es)} />
+      <link rel="alternate" hreflang="en" href={url(en)} />
+      <link rel="alternate" hreflang="x-default" href={url(es)} />
+    </>
+  )}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/sergio.webp', Astro.site)} />
-  <meta name="theme-color" content="#0B0F0C" />
+  <meta property="og:image" content={url('/sergio.webp')} />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  <meta name="theme-color" content="#1D5C8A" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header class="site-header">
-      <a class="logo" href="/">~/sergiopanea<span>_</span></a>
-      <nav class="nav" aria-label="Main">
-        {nav.map((item) => (
-          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
-        ))}
-        <a class="btn btn-primary" href="/about#contact">contact →</a>
-      </nav>
-    </header>
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="site-header">
+    <a class="logo" href={t.home}>Sergio Panea</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <a href={es} lang="es" hreflang="es" aria-label="Español" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+      <a href={en} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    </div>
+    <nav class="nav" aria-label={t.main}>
+      {t.nav.map(([href, label]) => (
+        <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </header>
 
-    <main id="main">
-      <slot />
-    </main>
+  <main id="main">
+    {bare ? <slot /> : (
+      <>
+        <div class="page-head"><slot name="head" /></div>
+        <Wave kind="sea" />
+        <div class="page-body"><slot /></div>
+      </>
+    )}
+  </main>
 
-    <footer class="site-footer">
-      <span>© {new Date().getFullYear()} Sergio Panea · Alicante, Spain</span>
-      <nav aria-label="Social">
-        <a href="https://www.linkedin.com/in/sergiopanea/" rel="me noopener" target="_blank">linkedin</a>
-        <a href="https://www.youtube.com/@sergiokirienkopanea" rel="me noopener" target="_blank">youtube</a>
-        <a href="https://github.com/skirienkopanea" rel="me noopener" target="_blank">github</a>
-        <a href="https://www.instagram.com/sergiokpanea/" rel="me noopener" target="_blank">instagram</a>
-      </nav>
-      <nav aria-label="Legal">
-        <a href="/legal-notice">about this site</a>
-        <a href="/privacy">privacy</a>
-        <a href="/cookies">cookies</a>
-      </nav>
-    </footer>
+  <div class="castle">
+    <img src="/art/castle.svg" alt="" width="1440" height="610" loading="lazy" />
+    <Wave color="var(--navy)" bottle />
   </div>
+  <footer class="site-footer">
+    <span>© {new Date().getFullYear()} Sergio Panea, Alicante</span>
+    <nav aria-label={t.social}>
+      <a href="https://www.linkedin.com/in/sergiopanea/" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="https://www.youtube.com/@sergiokirienkopanea" rel="me noopener" target="_blank">YouTube</a>
+      <a href="https://github.com/skirienkopanea" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.instagram.com/sergiokpanea/" rel="me noopener" target="_blank">Instagram</a>
+    </nav>
+    <nav aria-label={t.legal}>
+      {t.legalLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+  </footer>
 </body>
 </html>

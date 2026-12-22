@@ -1,6 +1,6 @@
 # sergiopanea.com
 
-Personal website of Sergio Panea: free Claude resources and AI services for people who don't write code.
+Personal website of Sergio Panea: free AI resources and workshops for people who don't write code. In Spanish, with an English version.
 
 Built in public with [Claude](https://claude.ai). Claude co-authors the commits.
 
@@ -22,11 +22,15 @@ npm run build    # outputs to dist/
 
 | What | Where |
 | --- | --- |
-| Pages | `src/pages/` |
+| Pages | `src/pages/` (Spanish: `/recursos`, `/sobre-mi`… · English: `/en`, `/resources`, `/about`…) |
+| Pages built from data, in both languages | `src/views/` |
+| Which Spanish page matches which English one | `src/i18n.ts` |
+| Tips in Spanish | `src/pages/recursos/consejos/` |
+| Wave edges | `src/components/Wave.astro` |
 | Tips (one Markdown file each) | `src/pages/resources/tips/` |
 | Layout, header, footer | `src/layouts/Base.astro` |
 | Theme colors and styles | `src/styles/global.css` |
-| Images and favicon | `public/` |
+| Images, illustrations and favicon | `public/`, `public/art/` |
 
 ## Cloudflare Pages settings
 
@@ -66,7 +70,7 @@ For a tip, `/post` can send the tip page with the draft (`sitePage: { slug, mark
 
 Test the text conversion: `npm test`.
 
-## Newsletter approval (Sergio's Claude Notes)
+## Newsletter approval (Boletín en una botella / Newsletter in a bottle)
 
 Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the Saturday it goes out), which is also its page in the archive at `/newsletter`.
 
@@ -83,8 +87,7 @@ layout: ../../layouts/Prose.astro
 title: "The email subject line"
 issue: 1
 date: 2026-12-12
-prompt: $ cat notes-2026-12-12.md
-kicker: "Sergio's Claude Notes #1 · Saturday 12 December 2026"
+kicker: "Newsletter in a bottle #1 · 12 December 2026"
 summary: One line for the archive card.
 description: One line for search engines.
 ```

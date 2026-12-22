@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { hasSpanish, type Lang } from '../i18n';
+
+// Every Markdown file in resources/tips (English) and recursos/consejos (Spanish) is a tip.
+// New tips arrive in English first: until a tip has a Spanish page, the Spanish list links
+// to the English one and says so.
+const { lang } = Astro.props as { lang: Lang };
+const en = Object.values(import.meta.glob('../pages/resources/tips/*.md', { eager: true })) as any[];
+const es = Object.values(import.meta.glob('../pages/recursos/consejos/*.md', { eager: true })) as any[];
+const tips = lang === 'en' ? en : [...es, ...en.filter((t) => !hasSpanish(t.url))];
+tips.sort((a, b) => (b.frontmatter.tip ?? 0) - (a.frontmatter.tip ?? 0));
+const isEnglish = (t: any) => t.url.startsWith('/resources/');
+const t = {
+  es: { title: 'Consejos', description: 'Estás usando mal Claude, y aquí te cuento por qué. Un error habitual en cada consejo y cómo arreglarlo.', h1: 'Estás usando mal Claude.', lead: 'Aquí te cuento por qué. Un error habitual en cada consejo y cómo arreglarlo. Los nuevos salen primero en LinkedIn.', tag: 'Consejo' },
+  en: { title: 'Tips', description: "You're using Claude wrong. Here's why. One common mistake per tip, and how to fix it.", h1: "You're using Claude wrong.", lead: "Here's why. One common mistake per tip, and how to fix it. New tips arrive on LinkedIn first.", tag: 'Tip' },
+}[lang];
+---
+<Base title={t.title} description={t.description}>
+  <Fragment slot="head">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </Fragment>
+  <div class="links">
+    {tips.map((tip) => (
+      <a href={tip.url}>
+        <span class="tag">{t.tag} {tip.frontmatter.tip}{lang === 'es' && isEnglish(tip) && ' · en inglés'}</span>
+        <div lang={isEnglish(tip) ? 'en' : 'es'}><h3>{tip.frontmatter.title}</h3><p>{tip.frontmatter.summary}</p></div>
+      </a>
+    ))}
+  </div>
+</Base>
