@@ -12,7 +12,7 @@ Built in public with AI, from the first question to the first deploy.
 - **The plan:** I didn't write it. AI interviewed me (goal, audience, constraints, what "done" means), and I made the decisions.
 - **The domain:** I wanted kpanea.com. AI pushed back: people remember and search first names.
 - **The hosting:** we compared WordPress, a VPS and Cloudflare Pages. A static site on Cloudflare Pages won: free hosting, nothing to maintain.
-- **The design:** AI designed three dark themes. I picked this one, Terminal.
+- **The design:** the first version looked like a dark terminal. In December I swapped it for this one, inspired by Alicante: the sea, the waves of the Explanada and the castle of Santa Bárbara.
 - **The code:** an [Astro](https://astro.build) site in a [public repo](https://github.com/skirienkopanea/sergiopanea.com), with AI as co-author on the commits.
 
 The full story is on LinkedIn, one part at a time.

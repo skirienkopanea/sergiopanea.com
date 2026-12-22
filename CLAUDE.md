@@ -12,8 +12,12 @@ sergiopanea.com: Sergio Panea's personal site. Goal: a landing page for his Clau
 - **The site is non-commercial.** Everything is free: no paid services, ads, sponsorships or affiliate links. If Sergio ever starts charging, the legal notice (`src/pages/legal-notice.md`) must get his NIF and address on the same day (Spanish LSSI). Flag it.
 - Only Panea Scheffer may be named as a client example.
 - No analytics, trackers, third-party fonts or cookies without updating `/privacy` and `/cookies` first and asking Sergio.
-- Theme A · Terminal: dark background, JetBrains Mono, accent `#39FF88`. Colors live in `src/styles/global.css`; reuse the CSS variables.
-- Copy is plain, practical English. Short sentences. No hype.
+- Theme · Alicante (22 Dec 2026, replaced the dark Terminal theme): sea blue, sand, Explanada red and yellow, self-hosted Gabarito. Colors live in `src/styles/global.css`; reuse the CSS variables.
+- Every wave edge is `src/components/Wave.astro`: one shape, height and alignment, so crests sit above crests all the way down the page. Don't draw other waves.
+- The castle footer (`public/art/castle.svg`) is minimalist: flat shapes, sandstone castle, rugged rock, light-coloured houses, no sun.
+- Spanish is the default language, English is the switch. Spanish pages have Spanish URLs (`/recursos`), English pages keep theirs (`/resources`, home is `/en`). Every page exists in both: list the pair in `src/i18n.ts`. Pages built from data share one view in `src/views/`.
+- Beach soccer photo: only `public/sergio-beach-soccer.webp` (cropped from the original, no bystanders' faces). No caption.
+- Copy is plain and practical, in both languages. Short sentences. No hype. Spanish uses "tú".
 - Keep it static: no server code unless Sergio asks.
 - Every page must work on a phone.
 - Run `npm run build` before committing; it must pass.
@@ -21,8 +25,10 @@ sergiopanea.com: Sergio Panea's personal site. Goal: a landing page for his Clau
 
 ## Adding a tip
 
-Create `src/pages/resources/tips/<slug>.md` with frontmatter `layout`, `title`, `tip` (number), `date`, `prompt`, `kicker`, `summary`, `description`. Copy an existing tip as a template. It appears on `/resources/tips` automatically.
+Create `src/pages/resources/tips/<slug>.md` with frontmatter `layout`, `title`, `tip` (number), `date`, `prompt`, `kicker`, `summary`, `description`. Copy an existing tip as a template (`prompt` is left over from the old theme and isn't shown). It appears on `/resources/tips` automatically, and on `/recursos/consejos` marked "en inglés" until it has a Spanish page.
+
+Spanish version: create `src/pages/recursos/consejos/<slug-en-español>.md` and add the pair to `src/i18n.ts`.
 
 ## Later (not yet)
 
-Spanish version (based on browser language), /webinars/<slug>, /events, newsletter, booking tool, free courses, AI Accelerator program.
+/webinars/<slug>, /events, booking tool, AI Accelerator program.

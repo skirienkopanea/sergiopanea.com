@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import type { Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const LINKEDIN = 'https://www.linkedin.com/in/sergiopanea/';
+const t = {
+  es: {
+    title: 'Sobre mí', description: 'Sergio Panea: ingeniero de software con formación en empresa que enseña a personas y empresas a trabajar con la IA.',
+    h1: 'Hola, soy Sergio.', portrait: 'Retrato de Sergio Panea',
+    lead: 'Soy ingeniero de software y también estudié empresa, y esa mezcla explica por qué hago esto. Me paso el día conectando sistemas de grandes empresas, y uso la IA para casi todo lo que rodea ese trabajo.',
+    p1: 'Me di cuenta de una cosa: quienes más pueden ganar con la IA suelen ser quienes no programan. Emprendedores, gente de marketing, equipos ahogados en correos y documentos. Así que les enseño a trabajar con la IA, en lenguaje claro y con sus propias tareas.',
+    p2: ['Comparto gratis lo que aprendo, en', 'y en los', 'recursos', 'de esta web.'], resources: '/recursos',
+    cv: 'En corto',
+    facts: [
+      ['Ingeniería', 'Computer Science and Engineering, Delft University of Technology (Países Bajos)'],
+      ['Administración de Empresas', 'Grado en International Business y máster en Business Information Management, Rotterdam School of Management (Países Bajos)'],
+      ['Trabajo', 'Consultor sénior de integración SAP: integración de datos, integración en la nube y automatización de procesos'],
+      ['Idiomas', 'Español, inglés y neerlandés, y algo de portugués, francés y alemán'],
+      ['Dónde', 'Alicante'],
+    ],
+    contactId: 'contacto', contact: 'Escríbeme',
+    contactText: 'Para una sesión gratis, un taller o una charla en tu organización, o simplemente una duda sobre IA. El email es la forma más rápida de encontrarme.',
+    message: 'Mensaje por LinkedIn',
+  },
+  en: {
+    title: 'About', description: 'Sergio Panea: software engineer with a business background, teaching people and companies to work with AI.',
+    h1: "Hi, I'm Sergio.", portrait: 'Portrait of Sergio Panea',
+    lead: "I'm a software engineer with a business degree, and that mix is why I do this. I spend my days connecting enterprise systems, and I use AI for almost everything around that work.",
+    p1: "What I noticed: the people who would gain the most from AI are often the ones who don't write code. Entrepreneurs, marketers, teams drowning in email and documents. So I teach them how to work with AI, in plain language, on their own real tasks.",
+    p2: ['I share what I learn for free, on', 'and in the', 'resources', 'here.'], resources: '/resources',
+    cv: 'In short',
+    facts: [
+      ['Engineering', 'Computer Science and Engineering, Delft University of Technology'],
+      ['Business', 'BSc International Business and MSc Business Information Management, Rotterdam School of Management'],
+      ['Work', 'Senior SAP integration consultant: data integration, cloud integration and workflow automation'],
+      ['Languages', 'Spanish, English, Dutch, plus some Portuguese, French and German'],
+      ['Based in', 'Alicante, Spain'],
+    ],
+    contactId: 'contact', contact: 'Get in touch',
+    contactText: 'For a free session, a workshop or talk for your organization, or just a question about AI: email is the fastest way to reach me.',
+    message: 'Message on LinkedIn',
+  },
+}[lang];
+---
+<Base title={t.title} description={t.description} bare>
+  <section class="about">
+    <div class="about-text">
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+    </div>
+    <div class="portrait"><img src="/sergio.webp" alt={t.portrait} width="720" height="792" /></div>
+    <Wave kind="shore" />
+  </section>
+  <div class="page-body">
+    <div class="prose">
+      <p>{t.p1}</p>
+      <p>{t.p2[0]} <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a> {t.p2[1]} <a href={t.resources}>{t.p2[2]}</a> {t.p2[3]}</p>
+    </div>
+    <section>
+      <h2>{t.cv}</h2>
+      <dl class="facts">{t.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </section>
+    <section id={t.contactId}>
+      <h2>{t.contact}</h2>
+      <p>{t.contactText}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:sergio@sergiopanea.com">sergio@sergiopanea.com</a>
+        <a class="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener">{t.message}</a>
+      </div>
+    </section>
+  </div>
+</Base>

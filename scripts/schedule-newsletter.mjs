@@ -18,7 +18,7 @@ if (!path) {
 const issue = checkIssue(path, await readFile(path, 'utf8'));
 const request = plan(issue);
 console.log(`Issue ${issue.date}: "${issue.subject}"`);
-console.log(request.status === 'scheduled' ? `Scheduling for ${request.publish_date} (Saturday 09:00 Madrid).` : 'Send time has passed: sending now.');
+console.log(request.status === 'scheduled' ? `Scheduling for ${request.publish_date} (09:00 Madrid).` : 'Send time has passed: sending now.');
 
 if (dryRun) {
   console.log(JSON.stringify({ ...request, body: `${request.body.slice(0, 300)}…` }, null, 2));

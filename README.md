@@ -1,6 +1,6 @@
 # sergiopanea.com
 
-Personal website of Sergio Panea: free Claude resources and AI services for people who don't write code.
+Personal website of Sergio Panea: free AI resources and workshops for people who don't write code. In Spanish, with an English version.
 
 Built in public with [Claude](https://claude.ai). Claude co-authors the commits.
 
@@ -22,11 +22,15 @@ npm run build    # outputs to dist/
 
 | What | Where |
 | --- | --- |
-| Pages | `src/pages/` |
+| Pages | `src/pages/` (Spanish: `/recursos`, `/sobre-mi`… · English: `/en`, `/resources`, `/about`…) |
+| Pages built from data, in both languages | `src/views/` |
+| Which Spanish page matches which English one | `src/i18n.ts` |
+| Tips in Spanish | `src/pages/recursos/consejos/` |
+| Wave edges | `src/components/Wave.astro` |
 | Tips (one Markdown file each) | `src/pages/resources/tips/` |
 | Layout, header, footer | `src/layouts/Base.astro` |
 | Theme colors and styles | `src/styles/global.css` |
-| Images and favicon | `public/` |
+| Images, illustrations and favicon | `public/`, `public/art/` |
 
 ## Cloudflare Pages settings
 
@@ -66,12 +70,12 @@ For a tip, `/post` can send the tip page with the draft (`sitePage: { slug, mark
 
 Test the text conversion: `npm test`.
 
-## Newsletter approval (Sergio's Claude Notes)
+## Newsletter approval (Boletín en una botella / Newsletter in a bottle)
 
-Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the Saturday it goes out), which is also its page in the archive at `/newsletter`.
+Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the day it goes out, any day of the week), which is also its page in the archive at `/newsletter`.
 
-1. Every Friday evening the newsletter drafting agent writes the issue, pushes it on a `claude/newsletter-<YYYY-MM-DD>` branch, opens a PR and emails Sergio a preview with an APPROVE button that opens the PR. The agent has no Buttondown key and can't send anything.
-2. **Merging the PR is the approval.** The **Schedule newsletter** action (`.github/workflows/schedule-newsletter.yml`) then schedules the issue in Buttondown for Saturday 09:00 Madrid, or sends it right away if that time has passed. It checks Buttondown first, so a re-run never sends twice. Not merging means nothing is sent.
+1. There is no fixed schedule. When Sergio asks for an issue, his assistant writes it, pushes it on a `claude/newsletter-<YYYY-MM-DD>` branch and opens a PR. The assistant has no Buttondown key and can't send anything.
+2. **Merging the PR is the approval.** The **Schedule newsletter** action (`.github/workflows/schedule-newsletter.yml`) then schedules the issue in Buttondown for 09:00 Madrid on that date, or sends it right away if that time has passed. It checks Buttondown first, so a re-run never sends twice. Not merging means nothing is sent.
 3. To stop a scheduled issue, open it in Buttondown and unschedule it.
 
 The action needs one repository secret, `BUTTONDOWN_API_KEY` (Buttondown > Settings > API), under GitHub > Settings > Secrets and variables > Actions. To re-run by hand: Actions > Schedule newsletter > Run workflow, with the issue file path. Try it without sending: `node scripts/schedule-newsletter.mjs src/pages/newsletter/<date>.md --dry-run`.
@@ -83,8 +87,7 @@ layout: ../../layouts/Prose.astro
 title: "The email subject line"
 issue: 1
 date: 2026-12-12
-prompt: $ cat notes-2026-12-12.md
-kicker: "Sergio's Claude Notes #1 · Saturday 12 December 2026"
+kicker: "Newsletter in a bottle #1 · 12 December 2026"
 summary: One line for the archive card.
 description: One line for search engines.
 ```
