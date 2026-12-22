@@ -39,9 +39,9 @@ Cada mañana, clasifica mis correos nuevos en: responder, hacer seguimiento, con
 
 Eso no es menos trabajo. Es más trabajo con mejores gráficos.
 
-Menos agentes significa más foco, menos tiempo perdido y menos tokens malgastados.
+Menos agentes significa más concentración, menos tiempo perdido y menos tokens malgastados.
 
-Y cuidado con los montajes vistosos de los gurús de internet. Su objetivo es captar tu atención, no ayudarte. Pregúntate qué viene después de la demo.
+Y cuidado con los inventos vistosos de los gurús de internet. Su objetivo es captar tu atención, no ayudarte. Pregúntate qué viene después de la demo.
 
 ## La regla
 

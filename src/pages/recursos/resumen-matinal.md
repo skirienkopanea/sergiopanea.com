@@ -5,7 +5,7 @@ kicker: "Guía gratis"
 description: El prompt que uso para que la IA me envíe un resumen cada mañana, antes del café. Cópialo, cambia los corchetes y déjalo listo en 10 minutos.
 ---
 
-Cada mañana a las 7:18 llega un correo a mi bandeja antes de que me haya hecho el café. Me dice qué tengo en la agenda, qué correos me necesitan, qué queda pendiente en mis listas y qué pasó ayer en el mundo de la IA. Y luego me propone un plan para el día.
+Cada mañana a las 7:18 llega un correo a mi bandeja antes de que me haya hecho el café. Me dice qué tengo en la agenda, qué correos tengo que atender, qué queda pendiente en mis listas y qué pasó ayer en el mundo de la IA. Y luego me propone un plan para el día.
 
 No escribí ni una línea de código. La IA hace el trabajo cada mañana en la nube, así que mi portátil puede quedarse apagado.
 
@@ -39,7 +39,7 @@ FUENTES
 
 SECCIONES
 1. Agenda de hoy: eventos con hora, quién participa y qué hay que preparar.
-2. Correo: mensajes sin leer que me necesitan, agrupados por urgencia. Conversaciones que esperan mi respuesta. Seguimientos sugeridos.
+2. Correo: mensajes sin leer que tengo que atender, agrupados por urgencia. Conversaciones que esperan mi respuesta. Seguimientos sugeridos.
 3. Tareas pendientes: lo que sigue abierto en mi lista.
 4. Plan del día: un plan corto que combine todo lo anterior, con horas aproximadas.
 5. Noticias: novedades sobre [tema], una línea y un enlace por noticia.
@@ -63,7 +63,7 @@ Un ejemplo inventado, parecido al resumen real de un sábado:
 
 > **Hoy:** torneo de fútbol playa, todo el día, hasta el domingo. Nada más en la agenda.
 >
-> **Correo (te necesita):** aviso de seguridad de Google por un nuevo inicio de sesión en un portátil con Windows el viernes por la noche. Si eras tú preparando el portátil nuevo, puedes ignorarlo. También ha llegado el aviso de renovación del seguro; la póliza se renueva el mes que viene.
+> **Correo (para atender hoy):** aviso de seguridad de Google por un nuevo inicio de sesión en un portátil con Windows el viernes por la noche. Si eras tú preparando el portátil nuevo, puedes ignorarlo. También ha llegado el aviso de renovación del seguro; la póliza se renueva el mes que viene.
 >
 > **Tareas pendientes:** escribir la página del taller de enero. Arreglar el formulario de contacto que envió seis correos el martes.
 >

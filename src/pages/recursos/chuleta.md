@@ -28,7 +28,7 @@ Se combinan: un agente puede repartir encargos entre subagentes, y todos pueden 
 - **Skill:** los pasos y las normas de estilo de mis posts de LinkedIn, para que cualquier chat pueda escribir uno. [Cópiala aquí](/recursos/skills#draft-borradores-para-linkedin).
 - **Proyecto:** mi proyecto de contenido para LinkedIn, donde elijo el enfoque y apruebo cada post.
 - **Agente:** mi resumen matinal. Cada día a las 07:18 lee mi correo, mi calendario y mis listas de tareas y me envía un resumen. [Cópialo aquí](/recursos/resumen-matinal). Más en la [página de agentes](/recursos/agentes).
-- **Subagente:** el trabajador de datos de [Panea Scheffer](https://paneascheffer.com/en/). Lee estadísticas del mercado con un modelo más barato y presenta los cambios para aprobarlos, solo lectura. Mira el [consejo 3](/recursos/consejos/tu-agente-de-marketing-no-es-un-agente).
+- **Subagente:** el trabajador de datos de [Panea Scheffer](https://paneascheffer.com/es/). Consulta estadísticas del mercado con un modelo más barato y propone los cambios. No puede aplicarlos sin aprobación. Mira el [consejo 3](/recursos/consejos/tu-agente-de-marketing-no-es-un-agente).
 - **Automatización:** un script gratis que guarda cada noche la lectura de dos contadores de la luz, para que un agente pueda repartir la factura cuando llegue.
 
 ## ¿Automatización o subagente?
@@ -48,7 +48,7 @@ Para atacar a un agente hacen falta tres cosas en un mismo trabajador: tus datos
 2. **Limita las herramientas, no te quedes en las instrucciones.** Da a cada uno solo las herramientas que necesita. Una instrucción se puede sortear; una herramienta que no está, no.
 3. **Destinatarios fijos.** Los resultados van solo a tu propia dirección.
 4. **No seguir nunca enlaces de los correos.** Que resuma el correo, pero que no abra lo que enlaza.
-5. **Aprueba todo lo que tenga consecuencias.** Los correos a otras personas, los pagos y los borrados esperan a tu sí.
+5. **Aprueba todo lo que tenga consecuencias.** Los correos a otras personas, los pagos y los borrados necesitan tu visto bueno.
 
 La regla 2 la aprendí por las malas: un ayudante de mi propio resumen matinal envió un correo que tenía prohibido enviar.
 

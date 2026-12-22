@@ -6,7 +6,7 @@ description: Prepara un proyecto compartido en Google Drive con ChatGPT, Claude 
 
 ## Prepara un proyecto de IA compartido
 
-Úsalo una vez en ChatGPT, Claude o Gemini. Crea cuatro archivos Markdown en una carpeta privada de Google Drive, si tu herramienta puede escribir en ella. Si no, prepara los archivos para que los subas tú. [Ir directamente a los demás prompts](#1-el-briefing-del-proyecto-terminado-significa).
+Úsalo una vez en ChatGPT, Claude o Gemini. Crea cuatro archivos Markdown en una carpeta privada de Google Drive, si tu herramienta puede escribir en ella. Si no, prepara los archivos para que los subas tú. [Ir directamente a los demás prompts](#1-el-briefing-del-proyecto).
 
 <button type="button" class="btn btn-primary" data-copy-prompt="setup" hidden>Copiar el prompt de preparación</button>
 
@@ -92,7 +92,7 @@ Los valores permitidos son ChatGPT, Claude y Gemini. NULL significa que nadie lo
 
 7. Termina la preparación.
 
-Enséñame la estructura de carpetas, los enlaces comprobados si los hay y los pasos manuales que falten. Explica cómo conectar los mismos archivos a un proyecto de ChatGPT, un proyecto de Claude y una Gem de Gemini. Dame una instrucción corta y reutilizable con el enlace a la carpeta. Confirma qué está listo y qué falta por comprobar.
+Enséñame la estructura de carpetas, los enlaces comprobados si los hay y los pasos manuales que falten. Explica cómo conectar los mismos archivos a un proyecto de ChatGPT, un proyecto de Claude y un Gem de Gemini. Dame una instrucción corta y reutilizable con el enlace a la carpeta. Confirma qué está listo y qué falta por comprobar.
 
 No empieces todavía con el proyecto en sí. Empieza con la primera pregunta de la entrevista.
 ```
@@ -124,7 +124,7 @@ Si no puedes acceder a los archivos más recientes, dímelo enseguida y pídemel
 
 **Comprueba la conexión.** Pregunta a cada herramienta cuál es la revisión actual del proyecto y quién tiene el bloqueo. Si las respuestas no coinciden, actualiza los archivos antes de editar. El bloqueo es una norma compartida y no puede impedir que dos escriban a la vez.
 
-## 1. El briefing del proyecto («terminado significa»)
+## 1. El briefing del proyecto
 
 Úsalo para cualquier tarea que sea más que una pregunta rápida. Viene del [consejo 1](/recursos/consejos/pide-como-un-jefe).
 
@@ -133,7 +133,7 @@ Objetivo: [qué quieres conseguir]
 Por qué: [por qué importa y para quién es]
 Límites: [presupuesto, herramientas, tono, fechas, qué no debe tocar]
 Resultado: [cómo es el resultado final]
-Terminado significa: [cómo sabremos los dos que la tarea está completa]
+Estará terminado cuando: [cómo sabremos los dos que la tarea está completa]
 ```
 
 ## 2. Entrevístame primero
@@ -229,6 +229,6 @@ Revisa las páginas en busca de colores o estilos escritos a mano e informa de e
 Propón los cambios con un antes y un después, y aplícalos solo cuando estén aprobados.
 ```
 
-La regla detrás de todos: **proyectos para decidir, subagentes para cada carril.**
+La regla detrás de todos: **proyectos para decidir, subagentes para ejecutar.**
 
 Con cada consejo nuevo llegan más plantillas.

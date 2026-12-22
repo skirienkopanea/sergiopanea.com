@@ -9,7 +9,7 @@ description: Who runs sergiopanea.com and how its content can be used.
 
 ## What this site is
 
-A personal, non-commercial website. It shares free resources about working with AI tools, and offers free sessions, workshops and talks. Nothing on this site is sold, there are no ads, sponsorships or affiliate links, and nothing here is invoiced.
+A personal, non-commercial website. It shares free resources about working with AI tools, and offers free sessions and talks, and workshops that are free online. In-person workshops cost €10 per session, paid to Bworking, the venue, for the room and coffee. Nothing on this site is sold, there are no ads, sponsorships or affiliate links, and nothing here is invoiced.
 
 ## Reusing the content
 
