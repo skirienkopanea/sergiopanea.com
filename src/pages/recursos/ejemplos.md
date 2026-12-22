@@ -46,7 +46,7 @@ Lo que cambió gracias a esa entrevista: mi dominio, mi hosting (de un plan de p
 
 ## Panea Scheffer: asistentes de IA para un negocio familiar
 
-[Panea Scheffer](https://paneascheffer.com/es/) es el servicio de personal shopper inmobiliario de mi familia en la Costa Blanca: ayudamos a encontrar casa en todo el mercado, no solo en los portales.
+[Panea Scheffer](https://paneascheffer.com/es/) es el servicio de agente del comprador de mi familia en la Costa Blanca: ayudamos a encontrar casa en todo el mercado, no solo en los portales.
 
 - La web funciona con WordPress en 8 idiomas.
 - Dos asistentes de IA trabajan en ella, cada uno con su cuenta y su jefe: uno trabaja para mí y el otro para la directora.

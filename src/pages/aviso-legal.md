@@ -9,7 +9,7 @@ description: Quién lleva sergiopanea.com y cómo se puede usar su contenido.
 
 ## Qué es esta web
 
-Una web personal y no comercial. Comparte recursos gratis para trabajar con herramientas de IA y ofrece sesiones, talleres y charlas gratis. En esta web no se vende nada, no hay anuncios, patrocinios ni enlaces de afiliado, y no se factura nada.
+Una web personal y no comercial. Comparte recursos gratis para trabajar con herramientas de IA y ofrece sesiones y charlas gratis, y talleres que son gratis online. Los talleres presenciales cuestan 10 € por sesión, que se pagan a Bworking, el espacio donde se hacen, por la sala y el café. En esta web no se vende nada, no hay anuncios, patrocinios ni enlaces de afiliado, y no se factura nada.
 
 ## Reutilizar el contenido
 

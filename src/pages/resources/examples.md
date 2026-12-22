@@ -47,7 +47,7 @@ What changed for me because of this interview: my domain, my hosting (from a pai
 
 ## Panea Scheffer: AI assistants for a family business
 
-[Panea Scheffer](https://paneascheffer.com) is my family's personal buyer service on the Costa Blanca: we help people find a home across the whole market, not just the portals.
+[Panea Scheffer](https://paneascheffer.com) is my family's buyer's agent service on the Costa Blanca: we help people find a home across the whole market, not just the portals.
 
 - The website runs on WordPress in 8 languages.
 - Two AI assistants work on the site, each with its own account and its own boss: one works for me, the other for the managing director.

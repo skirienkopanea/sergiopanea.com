@@ -21,7 +21,7 @@ Claude funciona mejor como equipo que como asistente.
 
 ## Un ejemplo real: Panea Scheffer
 
-En [Panea Scheffer](https://paneascheffer.com/es/), la asesoría para compradores de vivienda que dirige Magdalena Panea Scheffer, todo pasaba por un solo proyecto de Claude: buscar datos del mercado, escribir artículos, retocar el CSS y pegar calculadoras en los artículos.
+En [Panea Scheffer](https://paneascheffer.com/es/), el servicio de agente del comprador que dirige Magdalena Panea Scheffer, todo pasaba por un solo proyecto de Claude: buscar datos del mercado, escribir artículos, retocar el CSS y pegar calculadoras en los artículos.
 
 Así que lo dividí en un equipo:
 

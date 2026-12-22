@@ -22,7 +22,7 @@ Not sure where agents, subagents and skills fit? See the [cheat sheet](/resource
 
 ## A real example: Panea Scheffer
 
-At [Panea Scheffer](https://paneascheffer.com/en/), the buyer advisory run by Magdalena Panea Scheffer, everything used to run in one Claude Project: fetching market data, writing posts, tweaking the CSS and pasting calculators into posts.
+At [Panea Scheffer](https://paneascheffer.com/en/), the buyer's agent service run by Magdalena Panea Scheffer, everything used to run in one Claude Project: fetching market data, writing posts, tweaking the CSS and pasting calculators into posts.
 
 So I split it into a team:
 
