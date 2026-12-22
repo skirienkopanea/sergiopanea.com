@@ -12,7 +12,6 @@ export type Lang = 'es' | 'en';
 const PAGES: [es: string, en: string][] = [
   ['/', '/en'],
   ['/sobre-mi', '/about'],
-  ['/servicios', '/services'],
   ['/recursos', '/resources'],
   ['/recursos/consejos', '/resources/tips'],
   ['/recursos/chuleta', '/resources/cheat-sheet'],
