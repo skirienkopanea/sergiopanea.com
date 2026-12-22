@@ -33,6 +33,9 @@ const PAGES: [es: string, en: string][] = [
   ['/recursos/consejos/corrige-el-prompt-no-la-respuesta', '/resources/tips/fix-the-prompt-not-the-answer'],
   ['/recursos/consejos/deja-de-presentarte-cada-vez', '/resources/tips/stop-explaining-yourself'],
   ['/recursos/consejos/no-necesitas-un-panel-lleno-de-minions', '/resources/tips/you-dont-need-a-dashboard-of-minions'],
+  ['/recursos/consejos/deja-de-vivir-en-un-chat-interminable', '/resources/tips/stop-living-in-one-long-chat'],
+  ['/recursos/consejos/deja-de-jugar-a-los-sims-con-tus-agentes', '/resources/tips/stop-playing-the-sims-with-your-ai-agents'],
+  ['/recursos/consejos/dale-a-claude-la-grabacion-no-tu-descripcion', '/resources/tips/give-claude-the-recording-not-your-description'],
 ];
 
 const toEn = new Map(PAGES);

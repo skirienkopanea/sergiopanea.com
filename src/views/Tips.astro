@@ -9,7 +9,9 @@ const { lang } = Astro.props as { lang: Lang };
 const en = Object.values(import.meta.glob('../pages/resources/tips/*.md', { eager: true })) as any[];
 const es = Object.values(import.meta.glob('../pages/recursos/consejos/*.md', { eager: true })) as any[];
 const tips = lang === 'en' ? en : [...es, ...en.filter((t) => !hasSpanish(t.url))];
-tips.sort((a, b) => (b.frontmatter.tip ?? 0) - (a.frontmatter.tip ?? 0));
+// Newest first. A tip without a number (a post outside the numbered series) sorts by its date.
+const day = (t: any) => new Date(t.frontmatter.date).getTime();
+tips.sort((a, b) => day(b) - day(a) || (b.frontmatter.tip ?? 0) - (a.frontmatter.tip ?? 0));
 const isEnglish = (t: any) => t.url.startsWith('/resources/');
 const t = {
   es: { title: 'Consejos', description: 'Estás usando mal Claude, y aquí te cuento por qué. Un error habitual en cada consejo y cómo arreglarlo.', h1: 'Estás usando mal Claude.', lead: 'Aquí te cuento por qué. Un error habitual en cada consejo y cómo arreglarlo. Los nuevos salen primero en LinkedIn.', tag: 'Consejo' },
