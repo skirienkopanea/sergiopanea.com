@@ -60,4 +60,4 @@ export const hasSpanish = (path: string) => toEs.has(cleanPath(path));
 
 export const WORKSHOPS = { es: 'https://workshops.sergiopanea.com/es/', en: 'https://workshops.sergiopanea.com/en/' };
 export const COURSE = { es: 'https://workshops.sergiopanea.com/es/agentes-ia/', en: 'https://workshops.sergiopanea.com/en/ai-agents/' };
-export const NEWSLETTER = { es: 'Boletín en una botella', en: 'Newsletter in a bottle' };
+export const NEWSLETTER = { es: 'Newsletter en una botella', en: 'Newsletter in a bottle' };
