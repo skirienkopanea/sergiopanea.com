@@ -1,7 +1,7 @@
 # Schedules a newsletter issue in Buttondown when Sergio merges its pull request.
-# Approved by Sergio on 9 Dec 2026: merging the Friday PR is his approval to send.
+# Approved by Sergio on 9 Dec 2026: merging the PR is his approval to send.
 # Runs only for merged PRs from claude/newsletter-* branches in this repo that add exactly one
-# file src/pages/newsletter/<YYYY-MM-DD>.md. Schedules it for that Saturday 09:00 Madrid,
+# file src/pages/newsletter/<YYYY-MM-DD>.md. Schedules it for 09:00 Madrid on that date,
 # or sends it right away if that time has passed. Never sends twice (checks Buttondown first).
 # Needs the repository secret BUTTONDOWN_API_KEY (Buttondown > Settings > API).
 name: Schedule newsletter

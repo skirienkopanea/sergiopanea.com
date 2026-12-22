@@ -72,10 +72,10 @@ Test the text conversion: `npm test`.
 
 ## Newsletter approval (Boletín en una botella / Newsletter in a bottle)
 
-Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the Saturday it goes out), which is also its page in the archive at `/newsletter`.
+Each issue is one Markdown file, `src/pages/newsletter/<YYYY-MM-DD>.md` (the day it goes out, any day of the week), which is also its page in the archive at `/newsletter`.
 
-1. Every Friday evening the newsletter drafting agent writes the issue, pushes it on a `claude/newsletter-<YYYY-MM-DD>` branch, opens a PR and emails Sergio a preview with an APPROVE button that opens the PR. The agent has no Buttondown key and can't send anything.
-2. **Merging the PR is the approval.** The **Schedule newsletter** action (`.github/workflows/schedule-newsletter.yml`) then schedules the issue in Buttondown for Saturday 09:00 Madrid, or sends it right away if that time has passed. It checks Buttondown first, so a re-run never sends twice. Not merging means nothing is sent.
+1. There is no fixed schedule. When Sergio asks for an issue, his assistant writes it, pushes it on a `claude/newsletter-<YYYY-MM-DD>` branch and opens a PR. The assistant has no Buttondown key and can't send anything.
+2. **Merging the PR is the approval.** The **Schedule newsletter** action (`.github/workflows/schedule-newsletter.yml`) then schedules the issue in Buttondown for 09:00 Madrid on that date, or sends it right away if that time has passed. It checks Buttondown first, so a re-run never sends twice. Not merging means nothing is sent.
 3. To stop a scheduled issue, open it in Buttondown and unschedule it.
 
 The action needs one repository secret, `BUTTONDOWN_API_KEY` (Buttondown > Settings > API), under GitHub > Settings > Secrets and variables > Actions. To re-run by hand: Actions > Schedule newsletter > Run workflow, with the issue file path. Try it without sending: `node scripts/schedule-newsletter.mjs src/pages/newsletter/<date>.md --dry-run`.

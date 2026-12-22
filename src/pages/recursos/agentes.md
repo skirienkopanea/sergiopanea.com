@@ -2,10 +2,10 @@
 layout: ../../layouts/Prose.astro
 title: Mis agentes
 kicker: "Guía gratis"
-description: Los cinco agentes de IA que llevan mis mañanas, mi LinkedIn y mi boletín, qué puede tocar cada uno y las reglas de seguridad que evitan que hagan daño.
+description: Los cuatro agentes de IA que llevan mis mañanas, mi correo y mi LinkedIn, qué puede tocar cada uno y las reglas de seguridad que evitan que hagan daño.
 ---
 
-Tengo cinco agentes. Ninguno puede publicar nada, y ninguno puede enviar correos a nadie más que a mí.
+Tengo cuatro agentes. Ninguno puede publicar nada, y ninguno puede enviar correos a nadie más que a mí.
 
 Un **agente** es un trabajador que alcanza un objetivo solo, con herramientas. Los míos los pone en marcha un reloj: cada uno es una **tarea programada** en mi espacio de trabajo de IA, así que funcionan en la nube aunque mi portátil esté apagado. Si estas palabras son nuevas para ti, la [chuleta](/recursos/chuleta) explica skills, proyectos, agentes y subagentes en una tabla.
 
@@ -17,9 +17,8 @@ Un **agente** es un trabajador que alcanza un objetivo solo, con herramientas. L
 | 06:47, cada día | Redactor de LinkedIn | Escribe el borrador del post de mañana | Solo mi calendario de contenido |
 | 07:18, cada día | Resumen matinal | Planifica mi día en un correo | Correo, calendario, tareas y noticias; me envía un correo a mí |
 | 17:00, de lunes a viernes | Secretario de correo personal | Clasifica mi bandeja de entrada | Mi bandeja personal; me envía un correo a mí |
-| 19:07, viernes | Redactor del boletín | Escribe un borrador del boletín | Mi calendario de contenido y la web para noticias; me envía un correo a mí |
 
-Y luego estoy yo. Decido qué se publica, con las [skills /draft y /post](/recursos/skills), en mi proyecto de LinkedIn.
+Y luego estoy yo. Decido qué se publica, con las [skills /draft y /post](/recursos/skills), en mi proyecto de LinkedIn. El [boletín](/#subscribe-title) no tiene agente: no sale con día fijo, así que pido el borrador cuando tengo algo que merece la pena.
 
 ## Planificador de contenido
 
@@ -45,18 +44,6 @@ Media hora después del planificador, escribe el borrador del post de mañana:
 Cuando el borrador me convence, ejecuto `/post`, y el post solo sale cuando pulso un botón en el móvil.
 
 **Por qué es seguro:** no tiene ningún acceso a LinkedIn: esa conexión vive en el servidor de mi web, fuera del chat. Sus reglas solo permiten el calendario de contenido, sin correo ni web, y las únicas celdas que puede escribir son el borrador y el estado de la fila en la que trabaja.
-
-## Redactor del boletín
-
-Escribe el borrador del siguiente número de [Boletín en una botella](/#subscribe-title), mi boletín gratis:
-
-- **Los consejos recientes.** Toma de mi calendario los posts que de verdad he publicado y convierte cada uno en un consejo corto: el error, la solución y un prompt de antes y después.
-- **Noticias de IA.** Busca las noticias de la semana de los principales laboratorios de IA y elige de 5 a 8 que importen a emprendedores, gente de marketing y equipos pequeños, cada una con un enlace y una línea que explica por qué importa.
-- **Un correo para mí.** El borrador llega a mi bandeja listo para leer, con una copia que puedo pegar en mi herramienta de boletines. Al final aparecen los posts que olvidé marcar como publicados, para que pueda añadirlos.
-
-El boletín no tiene día fijo. Un número solo sale cuando lo apruebo, y solo lo apruebo si hay algo que merece la pena compartir.
-
-**Por qué es seguro:** no tiene acceso a mi herramienta de boletines ni a LinkedIn, así que no puede publicar ni programar nada. Lee páginas web, así que las trata como datos y avisa de cualquiera que dé instrucciones a una IA. Primero investiga y solo después toca el correo, su único correo va a mi propia dirección y nunca abre enlaces que encuentre en los correos.
 
 ## Resumen matinal
 

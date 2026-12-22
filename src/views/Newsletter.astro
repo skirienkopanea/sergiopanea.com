@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { NEWSLETTER, type Lang } from '../i18n';
 
 // Every issue is a Markdown file in src/pages/newsletter named <YYYY-MM-DD>.md, with frontmatter
-// title, issue, date, summary. The newsletter agent adds it in a pull request; merging it
+// title, issue, date, summary. Sergio's assistant adds it in a pull request; merging it
 // schedules the email in Buttondown (see README). Issues are in English.
 const { lang } = Astro.props as { lang: Lang };
 const issues = (Object.values(import.meta.glob('../pages/newsletter/*.md', { eager: true })) as any[])
